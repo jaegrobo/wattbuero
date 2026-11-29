@@ -1,13 +1,13 @@
 {
  "source": "garmin",
- "generated_at": "2026-11-22T12:32:50+00:00",
+ "generated_at": "2026-11-29T13:19:21+00:00",
  "rolling_28_days": {
-  "ride_count": 14,
-  "distance_km": 437.5,
-  "elevation_gain_m": 2057,
-  "moving_time_hours": 15.9,
-  "average_watts": 176,
-  "tss": 1048,
+  "ride_count": 13,
+  "distance_km": 502.7,
+  "elevation_gain_m": 1911,
+  "moving_time_hours": 18.7,
+  "average_watts": 177,
+  "tss": 1192,
   "commute": null
  },
  "monthly": [
@@ -145,21 +145,21 @@
   },
   {
    "ym": "2026-11",
-   "outdoor_km": 232.9,
-   "indoor_km": 146.8,
+   "outdoor_km": 323.8,
+   "indoor_km": 178.9,
    "commute_km": 0,
-   "elevation_m": 1534,
-   "rides": 10,
-   "hours": 14.0,
-   "tss": 923,
+   "elevation_m": 1911,
+   "rides": 13,
+   "hours": 18.7,
+   "tss": 1191,
    "best20_w": 203,
-   "kwh": 2.49
+   "kwh": 3.31
   }
  ],
  "year": {
   "jahr": 2026,
-  "distance_km": 7465.6,
-  "rides": 151,
+  "distance_km": 7588.6,
+  "rides": 154,
   "laengste_fahrt": {
    "distance_km": 242.3,
    "date": "2026-07-26"
@@ -168,64 +168,22 @@
    "aeroscoop": 2608,
    "cube": 1857,
    "gazzetta": 99,
-   "rolle": 1025,
-   "rose": 1877
+   "rolle": 1057,
+   "rose": 1967
   }
  },
  "load": {
-  "ctl": 33.2,
-  "atl": 49.1,
-  "tsb": -23.3,
+  "ctl": 34.2,
+  "atl": 47.4,
+  "tsb": -20.3,
   "zustand": "Ermüdet",
   "eingeschwungen": true,
   "serie_84": [
    {
-    "d": "2026-08-31",
-    "ctl": 44.9,
-    "atl": 63.9,
-    "tsb": -28.5
-   },
-   {
-    "d": "2026-09-01",
-    "ctl": 43.9,
-    "atl": 54.8,
-    "tsb": -19.0
-   },
-   {
-    "d": "2026-09-02",
-    "ctl": 47.1,
-    "atl": 72.9,
-    "tsb": -10.9
-   },
-   {
-    "d": "2026-09-03",
-    "ctl": 50.0,
-    "atl": 86.2,
-    "tsb": -25.8
-   },
-   {
-    "d": "2026-09-04",
-    "ctl": 48.8,
-    "atl": 73.9,
-    "tsb": -36.2
-   },
-   {
-    "d": "2026-09-05",
-    "ctl": 56.1,
-    "atl": 113.9,
-    "tsb": -25.1
-   },
-   {
-    "d": "2026-09-06",
-    "ctl": 54.7,
-    "atl": 97.7,
-    "tsb": -57.9
-   },
-   {
     "d": "2026-09-07",
     "ctl": 53.4,
     "atl": 83.7,
-    "tsb": -42.9
+    "tsb": -43.0
    },
    {
     "d": "2026-09-08",
@@ -403,7 +361,7 @@
    },
    {
     "d": "2026-10-07",
-    "ctl": 39.3,
+    "ctl": 39.2,
     "atl": 5.1,
     "tsb": 34.3
    },
@@ -559,7 +517,7 @@
    },
    {
     "d": "2026-11-02",
-    "ctl": 25.9,
+    "ctl": 25.8,
     "atl": 19.2,
     "tsb": 11.0
    },
@@ -603,7 +561,7 @@
     "d": "2026-11-09",
     "ctl": 28.1,
     "atl": 37.9,
-    "tsb": -9.2
+    "tsb": -9.3
    },
    {
     "d": "2026-11-10",
@@ -682,11 +640,53 @@
     "ctl": 33.2,
     "atl": 49.1,
     "tsb": -23.3
+   },
+   {
+    "d": "2026-11-23",
+    "ctl": 32.4,
+    "atl": 42.1,
+    "tsb": -15.9
+   },
+   {
+    "d": "2026-11-24",
+    "ctl": 32.2,
+    "atl": 39.4,
+    "tsb": -9.7
+   },
+   {
+    "d": "2026-11-25",
+    "ctl": 31.4,
+    "atl": 33.8,
+    "tsb": -7.2
+   },
+   {
+    "d": "2026-11-26",
+    "ctl": 31.3,
+    "atl": 32.6,
+    "tsb": -2.3
+   },
+   {
+    "d": "2026-11-27",
+    "ctl": 30.5,
+    "atl": 27.9,
+    "tsb": -1.3
+   },
+   {
+    "d": "2026-11-28",
+    "ctl": 35.0,
+    "atl": 55.3,
+    "tsb": 2.6
+   },
+   {
+    "d": "2026-11-29",
+    "ctl": 34.2,
+    "atl": 47.4,
+    "tsb": -20.3
    }
   ],
   "abdeckung_28": {
-   "mit_tss": 14,
-   "fahrten": 14
+   "mit_tss": 13,
+   "fahrten": 13
   }
  },
  "power_curve": {
@@ -737,10 +737,49 @@
   }
  },
  "last_bike": {
-  "rad": "aeroscoop",
-  "date": "2026-11-21"
+  "rad": "rose",
+  "date": "2026-11-28"
  },
  "recent_activities": [
+  {
+   "id": 25226203447,
+   "name": "Essenbach Gravel/Offroad-Radfahren",
+   "date": "2026-11-28",
+   "distance_km": 91.0,
+   "elevation_gain_m": 261,
+   "moving_time_min": 224,
+   "average_watts": 179.0,
+   "np": 172.0,
+   "tss": 220,
+   "indoor": false,
+   "rad": "rose"
+  },
+  {
+   "id": 25201663169,
+   "name": "ROUVY - Own Your Endurance | Master's plan II",
+   "date": "2026-11-26",
+   "distance_km": 19.1,
+   "elevation_gain_m": 77,
+   "moving_time_min": 35,
+   "average_watts": 145.0,
+   "np": 148.0,
+   "tss": 25,
+   "indoor": true,
+   "rad": "rolle"
+  },
+  {
+   "id": 25186979683,
+   "name": "ROUVY - W5 A 3x15 min @ 88%",
+   "date": "2026-11-24",
+   "distance_km": 13.0,
+   "elevation_gain_m": 39,
+   "moving_time_min": 25,
+   "average_watts": 159.0,
+   "np": 168.0,
+   "tss": 23,
+   "indoor": true,
+   "rad": "rolle"
+  },
   {
    "id": 25152604410,
    "name": "Essenbach Rennradfahren",
@@ -766,59 +805,9 @@
    "tss": 23,
    "indoor": true,
    "rad": "rolle"
-  },
-  {
-   "id": 25089243742,
-   "name": "Essenbach Rennradfahren",
-   "date": "2026-11-15",
-   "distance_km": 77.4,
-   "elevation_gain_m": 196,
-   "moving_time_min": 171,
-   "average_watts": 188.0,
-   "np": 194.0,
-   "tss": 211,
-   "indoor": false,
-   "rad": "aeroscoop"
-  },
-  {
-   "id": 25075289255,
-   "name": "Essenbach Gravel/Offroad-Radfahren",
-   "date": "2026-11-14",
-   "distance_km": 35.8,
-   "elevation_gain_m": 251,
-   "moving_time_min": 87,
-   "average_watts": 182.0,
-   "np": 188.0,
-   "tss": 101,
-   "indoor": false,
-   "rad": "rose"
-  },
-  {
-   "id": 25047051863,
-   "name": "ROUVY - W3 A 3x10 min @ 91%",
-   "date": "2026-11-11",
-   "distance_km": 23.7,
-   "elevation_gain_m": 136,
-   "moving_time_min": 48,
-   "average_watts": 172.0,
-   "np": 182.0,
-   "tss": 52,
-   "indoor": true,
-   "rad": "rolle"
   }
  ],
  "weekly": [
-  {
-   "woche": "2026-W22",
-   "start": "2026-05-25",
-   "km": 131.5,
-   "hours": 4.8,
-   "outdoor_hours": 4.8,
-   "indoor_hours": 0.0,
-   "elevation_m": 744,
-   "tss": 479,
-   "rides": 2
-  },
   {
    "woche": "2026-W23",
    "start": "2026-06-01",
@@ -1093,6 +1082,17 @@
    "elevation_m": 219,
    "tss": 236,
    "rides": 2
+  },
+  {
+   "woche": "2026-W48",
+   "start": "2026-11-23",
+   "km": 123.1,
+   "hours": 4.7,
+   "outdoor_hours": 3.7,
+   "indoor_hours": 1.0,
+   "elevation_m": 377,
+   "tss": 268,
+   "rides": 3
   }
  ],
  "long_rides": [
@@ -1139,14 +1139,14 @@
   "2026-08": 1.94,
   "2026-09": 3.87,
   "2026-10": 0.44,
-  "2026-11": 2.49
+  "2026-11": 3.31
  },
  "energie": {
-  "jahr_kwh": 36.2,
+  "jahr_kwh": 37.0,
   "vorjahr_bis_heute_kwh": null,
   "abdeckung": {
-   "mit_leistung": 122,
-   "fahrten": 151
+   "mit_leistung": 125,
+   "fahrten": 154
   }
  }
 }
