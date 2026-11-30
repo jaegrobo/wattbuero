@@ -1,13 +1,13 @@
 {
   "rolling_28_days": {
-    "ride_count": 16,
-    "distance_km": 454.9,
-    "elevation_gain_m": 2084,
-    "moving_time_hours": 16.7,
-    "average_watts": 156,
+    "ride_count": 13,
+    "distance_km": 546.5,
+    "elevation_gain_m": 1941,
+    "moving_time_hours": 21.2,
+    "average_watts": 153,
     "commute": {
-      "count": 2,
-      "km_rounded": 20
+      "count": 0,
+      "km_rounded": 0
     }
   },
   "monthly": [
@@ -123,27 +123,27 @@
     },
     {
       "ym": "2026-11",
-      "outdoor_km": 232.9,
-      "indoor_km": 146.8,
+      "outdoor_km": 392.8,
+      "indoor_km": 178.9,
       "commute_km": 0.0,
-      "elevation_m": 1534,
-      "rides": 10,
-      "hours": 14.0,
-      "avg_cadence": 87.2
+      "elevation_m": 2093,
+      "rides": 14,
+      "hours": 22.1,
+      "avg_cadence": 85.6
     }
   ],
   "sport_split": [
     {
       "name": "Rennrad",
-      "km": 5107.7
+      "km": 5023.0
     },
     {
       "name": "Gravel",
-      "km": 2090.9
+      "km": 2250.8
     },
     {
       "name": "Virtual",
-      "km": 1394.0
+      "km": 1406.4
     },
     {
       "name": "E-Bike",
@@ -152,6 +152,42 @@
   ],
   "recent_activities": [
     {
+      "id": 21168222702,
+      "name": "Gravel-Fahrt zur Mittagszeit",
+      "date": "2026-11-29T12:40:40Z",
+      "distance_km": 69.0,
+      "elevation_gain_m": 182,
+      "moving_time_min": 198,
+      "average_watts": 102.4
+    },
+    {
+      "id": 21154888984,
+      "name": "Gravel-Fahrt zur Mittagszeit",
+      "date": "2026-11-28T11:11:12Z",
+      "distance_km": 91.0,
+      "elevation_gain_m": 261,
+      "moving_time_min": 225,
+      "average_watts": 149.2
+    },
+    {
+      "id": 21127378503,
+      "name": "ROUVY - Own Your Endurance | Master's plan II",
+      "date": "2026-11-26T04:47:15Z",
+      "distance_km": 19.1,
+      "elevation_gain_m": 77,
+      "moving_time_min": 35,
+      "average_watts": 145.4
+    },
+    {
+      "id": 21110477177,
+      "name": "ROUVY - W5 A 3x15 min @ 88%",
+      "date": "2026-11-24T18:46:14Z",
+      "distance_km": 13.0,
+      "elevation_gain_m": 39,
+      "moving_time_min": 25,
+      "average_watts": 158.9
+    },
+    {
       "id": 21071508921,
       "name": "Mittagsradfahrt",
       "date": "2026-11-21T12:22:29Z",
@@ -159,43 +195,7 @@
       "elevation_gain_m": 165,
       "moving_time_min": 158,
       "average_watts": 179.9
-    },
-    {
-      "id": 21049934240,
-      "name": "ROUVY - W4 B Grundlage 75 min",
-      "date": "2026-11-19T18:52:38Z",
-      "distance_km": 16.3,
-      "elevation_gain_m": 54,
-      "moving_time_min": 33,
-      "average_watts": 144.1
-    },
-    {
-      "id": 20999819928,
-      "name": "Mittagsradfahrt",
-      "date": "2026-11-15T11:52:51Z",
-      "distance_km": 77.4,
-      "elevation_gain_m": 196,
-      "moving_time_min": 172,
-      "average_watts": 170.1
-    },
-    {
-      "id": 20983493338,
-      "name": "Gravel-Fahrt zur Mittagszeit",
-      "date": "2026-11-14T11:27:38Z",
-      "distance_km": 35.8,
-      "elevation_gain_m": 251,
-      "moving_time_min": 88,
-      "average_watts": 154.1
-    },
-    {
-      "id": 20951042781,
-      "name": "ROUVY - W3 A 3x10 min @ 91%",
-      "date": "2026-11-11T19:26:51Z",
-      "distance_km": 23.7,
-      "elevation_gain_m": 136,
-      "moving_time_min": 48,
-      "average_watts": 171.8
     }
   ],
-  "generated_at": "2026-11-23T17:39:43.484613+00:00"
+  "generated_at": "2026-11-30T18:42:48.958011+00:00"
 }
