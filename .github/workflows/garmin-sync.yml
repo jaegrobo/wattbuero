@@ -20,6 +20,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Freigegebene Beiträge aus dem Branch `queue` übernehmen (Wochen-Veröffentlichung).
+      # Gibt es keinen Branch `queue` oder nichts Neues, passiert nichts. Besteht scripts/check.py
+      # nicht, wird der Merge verworfen und nur der Garmin-Sync läuft (Beiträge bleiben in der Queue).
+      - name: Queue übernehmen
+        run: |
+          git config user.name "wattbuero-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git ls-remote --exit-code --heads origin queue >/dev/null 2>&1; then
+            echo "Kein Branch queue, nichts zu veröffentlichen."
+            exit 0
+          fi
+          git fetch origin queue
+          if git merge-base --is-ancestor origin/queue HEAD; then
+            echo "Queue ist leer (nichts Neues gegenüber main)."
+            exit 0
+          fi
+          if git merge --no-edit origin/queue && python3 scripts/check.py; then
+            echo "Queue übernommen."
+          else
+            echo "::warning::Queue-Merge oder check.py fehlgeschlagen, Queue wird diese Woche nicht veröffentlicht."
+            git merge --abort 2>/dev/null || true
+            git reset --hard origin/main
+          fi
 
       - name: Fetch Garmin data
         env:
@@ -28,15 +54,18 @@ jobs:
           WB_RAEDER: ${{ secrets.WB_RAEDER }}
         run: python3 scripts/garmin_sync.py
 
+      # Ein einziger Push pro Woche = ein Deploy: Garmin-Daten und freigegebene Beiträge zusammen
       - name: Commit and push if changed
         run: |
           git config user.name "wattbuero-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/garmin-stats.json data/garmin-cache.json
-          if git diff --cached --quiet; then
-            echo "Keine Änderungen an den Garmin-Daten."
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatischer Garmin-Sync $(date -u +%Y-%m-%d)"
+          fi
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            echo "Nichts zu pushen."
             exit 0
           fi
-          git commit -m "Automatischer Garmin-Sync $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
