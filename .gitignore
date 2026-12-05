@@ -2,4 +2,7 @@
 node_modules/
 .netlify/
 
+# Gesundheitsdaten, nie ins Repo
+private/
+
 .queue/
