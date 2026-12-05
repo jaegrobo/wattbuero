@@ -4,3 +4,5 @@ node_modules/
 
 # Gesundheitsdaten, nie ins Repo
 private/
+
+.queue/
