@@ -565,3 +565,4 @@ main > .datenschutz:last-child { padding-bottom: var(--s7); }
 }
 
 .beitrag .gen .tabelle td { font-family: var(--mono); white-space: nowrap; }
+.beitrag img.farbe { filter: none; } /* Ausnahme von der s/w-Regel: Bilder, bei denen die Farbe die Aussage trägt (z. B. Verschleiß) */
