@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Garmin-Sync – das Fundament unter wattbuero – wattlabor – wattbuero</title>
+<meta name="description" content="wattlabor, Bauprotokoll: Ein kleines Python-Skript holt einmal pro Woche meine Fahrten aus der Garmin Personal API, filtert alles Private heraus und schreibt eine öffentliche Datendatei, auf der Website und Widget aufbauen. Mit Fahrplan zum Nachbauen.">
+<link rel="icon" href="../images/icons/favicon-giallo.ico" sizes="32x32" data-akzent>
+<link rel="icon" href="../images/icons/favicon-giallo.svg" type="image/svg+xml" data-akzent>
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon-giallo.png" data-akzent>
+<script src="../scripts/akzent.js"></script>
+<link rel="preload" href="../fonts/science-gothic-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/wb.css">
+<style>
+  .push-muster { max-width: 26rem; margin: 2rem 0; padding: 1rem 1.1rem; background: var(--panel, #131313);
+    border: 1px solid var(--line, #2a2a2a); border-left: 2px solid var(--marker, #f2c230);
+    font-family: var(--mono, "IBM Plex Mono", monospace); font-size: .85rem; line-height: 1.5; color: var(--ink, #ecebe6); white-space: pre; overflow-x: auto; }
+  .push-muster .kopf { display: flex; justify-content: space-between; color: var(--ink-faint, #8a8984); font-size: .8rem; margin-bottom: .5rem; white-space: normal; }
+  .push-muster .d { color: var(--ink-faint, #8a8984); }
+  .wb-icon { width: 1em; height: 1em; vertical-align: -.12em; margin-right: .15em; fill: none;
+    stroke: var(--marker, #f2c230); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h2 .wb-icon { width: .8em; height: .8em; }
+  .skizze { margin: 2rem 0; overflow-x: auto; }
+  .skizze svg { width: 100%; height: auto; display: block; min-width: 560px; }
+  .skizze figcaption, .push-muster + figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); margin-top: .5rem; }
+  .einstieg { display: grid; gap: 1.5rem; align-items: center; }
+  .einstieg-handy { margin: 0; max-width: 300px; order: -1; }
+  .einstieg-handy svg { width: 100%; height: auto; display: block; }
+  .einstieg-handy figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); }
+  @media (min-width: 760px) { .einstieg { grid-template-columns: 1fr 300px; } .einstieg-handy { order: 0; } }
+  .fahrplan { counter-reset: schritt; list-style: none; padding-left: 0; }
+  .fahrplan > li { counter-increment: schritt; position: relative; padding-left: 3rem; margin-bottom: 1.4rem; }
+  .fahrplan > li::before { content: counter(schritt, decimal-leading-zero); position: absolute; left: 0; top: 0;
+    font-family: var(--mono, monospace); color: var(--marker, #f2c230); font-size: 1.1rem; }
+</style>
+</head>
+<body data-root="..">
+
+<header class="kopf">
+  <div class="frame">
+    <a class="marke" href="../index.html"><svg class="wortmarke" viewBox="27 42 1436 250" role="img" aria-label="wattbuero – zur Startseite"><path class="hl" fill-rule="evenodd" d="M321.8 171.0L319.0 174.8L310.5 194.0L310.8 195.2L412.2 195.5L416.5 197.0L418.2 198.8L418.8 201.0L414.0 212.0L412.5 213.2L321.0 213.2L313.8 214.5L302.2 219.5L294.2 226.5L291.2 230.8L274.5 267.2L273.2 271.8L273.5 276.5L276.5 282.8L279.5 285.5L283.8 287.8L292.5 289.8L419.5 289.5L462.2 190.2L463.0 182.0L462.2 178.5L460.0 174.5L455.0 171.0L447.2 169.0L328.0 168.8ZM317.5 258.8L323.8 244.0L326.5 241.5L330.5 239.8L400.5 239.5L401.8 240.8L394.0 259.2L391.0 261.5L322.8 261.8L319.2 261.0ZM29.8 276.5L32.2 281.2L37.2 285.5L44.2 288.5L51.5 289.8L120.2 289.5L130.8 286.5L140.5 280.8L144.5 284.5L149.8 287.5L158.8 289.8L222.2 289.8L230.0 288.5L236.0 286.5L242.5 283.2L247.0 279.8L251.8 274.8L254.8 270.0L296.5 177.2L297.2 174.2L296.5 170.2L295.8 169.2L263.8 169.2L260.5 172.0L224.0 253.5L221.8 257.2L218.0 259.8L215.0 260.8L170.8 260.8L166.8 257.2L167.2 252.2L203.5 170.2L202.0 169.0L166.5 169.0L164.5 171.2L129.2 251.5L126.2 256.0L121.0 259.5L116.5 260.8L75.2 260.8L71.8 257.8L71.8 254.5L109.8 169.5L103.8 168.8L72.8 169.0L69.0 175.0L30.5 260.5L28.8 266.2L28.8 272.5ZM717.0 170.5L637.5 170.0L636.8 168.8L651.8 135.0L621.5 134.5L617.8 136.2L614.2 140.0L589.0 194.5L589.5 195.8L592.5 196.0L593.0 197.5L563.0 265.5L562.2 274.0L565.0 281.5L568.5 285.0L573.0 287.5L582.2 289.8L661.2 289.5L673.2 263.5L672.8 262.8L610.8 262.8L607.0 261.5L605.0 258.5L605.8 255.2L631.0 197.0L632.5 196.0L704.8 196.0L706.0 195.0L710.5 186.0ZM589.8 170.0L523.2 169.8L522.2 168.2L537.0 134.2L500.2 134.0L474.2 193.8L474.0 195.5L475.0 197.8L446.2 264.0L445.0 272.2L446.0 277.0L448.2 281.5L454.5 286.5L465.8 289.8L532.8 289.5L544.2 263.0L492.5 262.8L489.5 261.5L487.0 258.2L511.0 199.5L513.8 195.8L578.0 195.8L587.5 177.0Z"/><path class="ak" fill-rule="evenodd" d="M1321.8 178.2L1316.2 183.8L1312.8 189.5L1279.5 265.5L1278.5 269.8L1278.5 275.2L1281.2 282.0L1284.5 285.2L1288.5 287.5L1298.2 289.8L1394.5 289.8L1405.0 287.5L1411.5 284.5L1418.2 279.5L1423.8 273.2L1427.2 267.2L1459.2 195.5L1460.2 191.5L1460.2 185.8L1457.2 178.5L1452.0 174.0L1441.5 171.0L1340.2 171.0L1330.8 173.2ZM1347.8 199.0L1354.2 196.8L1414.5 197.0L1416.8 197.8L1419.2 201.0L1418.5 204.0L1396.0 255.2L1392.2 260.0L1385.2 262.8L1324.8 262.8L1320.0 260.0L1319.5 257.2L1341.5 206.5L1343.8 202.5ZM1313.0 171.2L1238.8 171.0L1226.5 174.2L1218.5 179.2L1213.0 185.0L1209.8 190.8L1174.5 270.8L1167.2 289.5L1202.2 289.8L1240.8 203.2L1245.5 199.2L1249.8 197.8L1296.5 197.8L1306.0 184.0ZM1058.8 179.8L1052.2 186.5L1048.2 193.5L1016.5 265.5L1015.8 274.0L1019.0 282.0L1026.8 287.5L1036.5 289.8L1150.0 289.8L1162.2 263.2L1161.5 262.8L1060.5 263.0L1056.8 260.8L1056.0 259.2L1056.2 256.8L1061.8 244.8L1063.2 243.8L1150.2 243.8L1159.8 242.0L1167.0 238.8L1173.0 234.2L1177.5 228.2L1191.2 196.2L1192.5 191.2L1192.5 187.0L1191.2 181.8L1189.2 178.5L1184.0 174.0L1174.2 171.0L1081.8 171.0L1068.8 174.0ZM1074.8 217.0L1081.5 202.0L1084.2 199.5L1088.5 197.8L1146.0 197.5L1149.2 197.8L1152.2 200.5L1152.2 202.5L1147.0 214.8L1144.5 217.0L1141.5 218.0L1076.0 218.2ZM858.0 279.2L864.2 285.5L871.5 288.5L878.0 289.8L966.5 289.8L977.0 287.5L984.2 284.2L992.8 277.2L998.5 268.8L1041.2 171.5L1004.0 171.5L966.8 256.8L963.8 259.5L958.2 261.5L901.8 261.5L897.8 259.8L896.8 257.8L897.0 256.0L934.0 171.2L897.8 171.2L857.2 263.0L856.0 270.8L856.2 274.5ZM701.0 102.8L685.0 102.8L681.5 104.2L677.8 107.5L663.5 130.8L653.5 151.2L654.0 152.5L679.0 152.5L680.0 151.5L701.5 103.8ZM759.5 71.0L740.5 71.2L736.5 73.0L733.2 75.8L721.2 97.8L710.0 120.8L696.2 151.2L697.0 152.5L723.2 152.5L724.2 151.8L760.0 72.2ZM823.0 44.8L799.8 44.5L795.8 46.5L792.2 50.5L770.5 91.5L752.5 127.8L722.5 195.8L722.0 199.5L682.5 288.8L683.0 289.8L808.2 289.8L815.2 288.5L825.5 284.5L831.8 280.0L838.2 272.5L872.5 195.2L873.5 187.8L872.8 183.8L870.8 179.5L865.0 174.5L859.8 172.2L854.0 171.0L769.5 171.0L768.8 170.2L784.2 133.5L821.2 50.5ZM757.5 198.0L827.5 197.8L831.0 199.8L832.0 201.5L831.5 205.2L809.8 255.2L805.8 260.0L799.0 262.8L730.8 262.8L729.8 261.8L752.8 207.5Z"/></svg></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="../training.html">Training</a>
+      <a href="../wattlabor.html" aria-current="page">wattlabor</a>
+      <a href="../strecken.html">Strecken</a>
+      <a href="../ausruestung.html">Ausrüstung</a>
+      <a href="../ueber.html">Über</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="beitrag frame">
+    <a class="zurueck" href="../wattlabor.html">← wattlabor</a>
+    <h1>Garmin-Sync – das Fundament unter wattbuero</h1>
+    <p class="post-meta">Kategorie: wattlabor · Bauprotokoll · Dezember 2026</p>
+    <div class="einstieg">
+      <dl class="kerninfo beitrag-kern">
+        <div><dt>Datenquelle</dt><dd>1</dd></div>
+        <div><dt>Lauf</dt><dd>So</dd></div>
+        <div><dt>Deploy je Woche</dt><dd>1</dd></div>
+        <div><dt>h Aufwand ca.</dt><dd>3</dd></div>
+        <div><dt>Live seit</dt><dd>08.11.</dd></div>
+      </dl>
+      <figure class="einstieg-handy">
+        <svg viewBox="0 0 300 330" role="img" aria-labelledby="w-t"><title id="w-t">Nachgebautes Widget auf einem iPhone-Startbildschirm: Formverlauf über zwölf Wochen, fiktive Werte</title>
+          <rect x="12" y="8" width="276" height="420" rx="46" fill="#131313" stroke="#2a2a2a" stroke-width="2"/>
+          <rect x="20" y="16" width="260" height="404" rx="40" fill="#0d0d0d"/>
+          <rect x="114" y="28" width="72" height="22" rx="11" fill="#000" stroke="#1e1e1e"/>
+          <text x="150" y="88" fill="#8a8984" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Beispiel · fiktive Werte</text>
+          <rect x="34" y="104" width="232" height="168" rx="22" fill="#1c1c1c" stroke="#2a2a2a"/>
+          <text x="50" y="130" fill="#8a8984" font-size="10" font-family="IBM Plex Mono, monospace">FORM · 12 WOCHEN</text>
+          <text x="50" y="166" fill="#ecebe6" font-size="30" font-weight="600" font-family="IBM Plex Mono, monospace">+7</text>
+          <text x="104" y="166" fill="#a3a29c" font-size="11" font-family="IBM Plex Mono, monospace">frisch</text>
+          <line x1="50" y1="222" x2="250" y2="222" stroke="#2a2a2a"/>
+          <polyline points="50,232 68,236 86,228 104,240 122,246 140,238 158,226 176,230 194,216 212,210 230,214 250,204" fill="none" style="stroke:var(--marker,#f2c230)" stroke-width="2"/>
+          <text x="50" y="258" fill="#8a8984" font-size="9" font-family="IBM Plex Mono, monospace">Stand: letzter Sonntag</text>
+          <rect x="34" y="286" width="104" height="104" rx="22" fill="#1c1c1c" stroke="#2a2a2a"/>
+          <rect x="162" y="286" width="104" height="104" rx="22" fill="#1c1c1c" stroke="#2a2a2a"/>
+        </svg>
+        <figcaption>Was auf den Daten aufbaut, hier das Widget: nachgebaut, Werte erfunden.</figcaption>
+      </figure>
+    </div>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><path d="M12 17.2v.1"/></svg> Problem</h2>
+    <p>Jede Zahl auf dieser Seite, von den Kilometern der letzten vier Wochen bis zur Leistungskurve, braucht eine Quelle. Ganz simpel: Vorher war das Strava. Den Download über die Schnittstelle gibt es dort aber nur noch mit Strava Pro, also gegen Gebühr. Bei Garmin ist er kostenlos, und meine Fahrten zeichnet ohnehin der Garmin-Radcomputer auf.</p>
+    <p>Dazu kommt: Eine Website mit Trainingsdaten verrät schnell mehr als gewollt. Pendelfahrten, Startpunkte und Wochentage ergeben zusammen ein ziemlich genaues Bild vom Alltag.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.5-.5-2.3z"/></svg> Lösung</h2>
+    <p>Seit Oktober 2026 gibt Garmin Einzelpersonen einen eigenen Schlüssel für die Garmin Connect Personal API. Darauf sitzt bei mir ein kleines Python-Skript, das einmal pro Woche läuft, sonntags früh. Es holt die Fahrten der letzten gut zwölf Monate, rechnet daraus Summen und Kennzahlen und schreibt eine einzige Datei: <code>garmin-stats.json</code>. Diese Datei ist das Fundament. Alles, was Trainingsdaten zeigt, liest nur sie und spricht nie selbst mit Garmin.</p>
+
+    <figure class="skizze">
+      <svg viewBox="0 0 705 250" role="img" aria-labelledby="fl-t"><title id="fl-t">Skizze des Datenflusses: Radcomputer, Garmin Connect, wöchentlicher Lauf, eine Datei, drei Abnehmer</title><defs><marker id="pfeil" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a3a29c"/></marker></defs>
+        <rect x="10" y="101" width="110" height="48" fill="#131313" stroke="#2a2a2a"/><text x="22" y="122" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Edge</text><text x="22" y="139" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">zeichnet auf</text>
+        <rect x="150" y="101" width="120" height="48" fill="#131313" stroke="#2a2a2a"/><text x="162" y="122" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Garmin</text><text x="162" y="139" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Personal API</text>
+        <rect x="300" y="101" width="150" height="48" fill="#131313" stroke="#2a2a2a"/><line x1="300" y1="101" x2="300" y2="149" style="stroke:var(--marker,#f2c230)" stroke-width="2"/><text x="312" y="122" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Sync · So</text><text x="312" y="139" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">holen · filtern</text>
+        <rect x="480" y="101" width="90" height="48" fill="#131313" stroke="#2a2a2a"/><text x="492" y="122" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">JSON</text><text x="492" y="139" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">1 Datei</text>
+        <rect x="600" y="20" width="95" height="48" fill="#131313" stroke="#2a2a2a"/><text x="612" y="41" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Website</text><text x="612" y="58" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Training</text>
+        <rect x="600" y="101" width="95" height="48" fill="#131313" stroke="#2a2a2a"/><text x="612" y="122" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Widget</text><text x="612" y="139" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">iPhone</text>
+        <rect x="300" y="186" width="150" height="48" fill="none" stroke="#2a2a2a" stroke-dasharray="4 3"/><text x="312" y="207" fill="#a3a29c" font-size="14" font-family="IBM Plex Mono, monospace">Cockpit</text><text x="312" y="224" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">homeserver · privat</text><text x="462" y="215" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">geplant, nie öffentlich</text>
+        <path d="M120 125 H146" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/>
+        <path d="M270 125 H296" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/>
+        <path d="M450 125 H476" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/>
+        <path d="M570 125 H585 V44 H596" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/>
+        <path d="M570 125 H596" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/>
+        <path d="M210 149 V210 H296" stroke="#a3a29c" stroke-width="1.2" fill="none" stroke-dasharray="3 3" marker-end="url(#pfeil)"/>
+      </svg>
+      <figcaption>Skizze, vereinfacht. Öffentlich: eine Quelle, eine Datei, beliebig viele Abnehmer. Das private Cockpit holt sich seine Daten getrennt davon.</figcaption>
+    </figure>
+
+    <h3>Was das Skript ausrechnet</h3>
+    <ul>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg> <strong>Summen:</strong> letzte 28 Tage, zwölf Monate, 26 Wochen und das laufende Jahr, getrennt nach draußen, Rolle und Pendeln.</li>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l5-6 4 3 4-7 5 5"/></svg> <strong>Fitness, Ermüdung, Form:</strong> aus der Trainingsbelastung je Fahrt, als gleitende Mittel über 42 und 7 Tage. Die Kurve der letzten zwölf Wochen liest auch das Widget.</li>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg> <strong>Leistungskurve:</strong> beste Durchschnittsleistung von 1 Sekunde bis 5 Stunden, für die Saison und für alle Zeiten.</li>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l2 8"/></svg> <strong>Welches Rad:</strong> Garmin liefert kein Rad-Feld. Das Skript lädt deshalb einmal je Fahrt die Originaldatei vom Radcomputer und erkennt das Rad an den Seriennummern von Schaltung und Leistungsmesser, sonst am Profil auf dem Radcomputer. Daraus entstehen die Kilometer je Rad und das Bild vom zuletzt gefahrenen Rad auf der Startseite.</li>
+    </ul>
+
+    <h3><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg> Was nicht rausgeht</h3>
+    <p>Die Datei ist öffentlich, jeder kann sie abrufen. Deshalb filtert das Skript, bevor es schreibt:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th>Bleibt draußen</th><th>Wie</th></tr></thead>
+        <tbody>
+          <tr><td>Koordinaten, Strecken, Start- und Zielpunkte</td><td>werden gar nicht erst gelesen</td></tr>
+          <tr><td>Gesundheitswerte wie Schlaf, Gewicht, Herzfrequenzvariabilität</td><td>werden gar nicht erst gelesen</td></tr>
+          <tr><td>Einzelne Pendelfahrten</td><td>nur in Summen, auf 10 km gerundet; sie bestimmen auch nicht das Rad auf der Startseite</td></tr>
+          <tr><td>Wo ich pendle</td><td>zwei Orte stehen als Geheimnis in GitHub, nicht im Code</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="push-muster" role="img" aria-label="Ausschnitt aus der Datendatei mit erfundenen Werten"><div class="kopf"><span>garmin-stats.json · Ausschnitt</span><span>Beispiel</span></div>"rolling_28_days": {
+  "ride_count": 11,
+  "distance_km": 412.6,
+  "elevation_gain_m": 3180,
+  "average_watts": 172,
+  "commute": { "count": 6, "km_rounded": 90 }
+},
+"load": { "ctl": 41.3, "atl": 35.0, "tsb": 6.3,
+          "zustand": "Frisch" }</div>
+    <figcaption>So sieht die Datei aus. Struktur echt, alle Werte erfunden.</figcaption>
+
+    <h3><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></svg> Ein Lauf, ein Deploy</h3>
+    <p>Der Sync läuft als GitHub Action, sonntags um 4:17 Uhr Weltzeit. Die krumme Minute ist Absicht: Zur vollen Stunde starten die Server von GitHub oft verspätet. Im selben Lauf übernimmt die Action auch die Beiträge, die ich unter der Woche freigegeben habe. Garmin-Daten und neue Beiträge gehen dann gemeinsam mit einem einzigen Push auf die Seite. Das zählt, weil das kostenlose Hosting nur eine begrenzte Zahl an Veröffentlichungen im Monat erlaubt.</p>
+
+    <figure class="skizze">
+      <svg viewBox="0 0 680 170" role="img" aria-labelledby="wo-t"><title id="wo-t">Wochenablauf: Beiträge sammeln sich Montag bis Samstag, am Sonntag früh ein Lauf mit einem Deploy</title>
+        <text x="40" y="22" fill="#ecebe6" font-size="13" font-family="IBM Plex Mono, monospace">Eine Woche</text>
+        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8a8984" text-anchor="middle">
+          <text x="80" y="128">Mo</text><text x="170" y="128">Di</text><text x="260" y="128">Mi</text><text x="350" y="128">Do</text><text x="440" y="128">Fr</text><text x="530" y="128">Sa</text><text x="620" y="128">So</text>
+        </g>
+        <rect x="40" y="40" width="540" height="64" fill="#0d0d0d" stroke="#1e1e1e"/>
+        <rect x="150" y="56" width="40" height="32" fill="#1c1c1c" stroke="#2a2a2a"/><text x="170" y="76" fill="#ecebe6" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Text</text>
+        <rect x="420" y="56" width="40" height="32" fill="#1c1c1c" stroke="#2a2a2a"/><text x="440" y="76" fill="#ecebe6" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Text</text>
+        <text x="310" y="76" fill="#8a8984" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">freigegeben, wartet</text>
+        <rect x="580" y="40" width="80" height="64" fill="#131313" stroke="#2a2a2a"/><line x1="580" y1="40" x2="580" y2="104" style="stroke:var(--marker,#f2c230)" stroke-width="2"/>
+        <text x="620" y="66" fill="#ecebe6" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">Sync</text>
+        <text x="620" y="84" fill="#a3a29c" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">+ Daten</text>
+        <line x1="580" y1="148" x2="660" y2="148" style="stroke:var(--marker,#f2c230)" stroke-width="3"/>
+        <text x="40" y="152" fill="#8a8984" font-size="10" font-family="IBM Plex Mono, monospace">ein Push, ein Deploy</text>
+      </svg>
+      <figcaption>Beiträge warten bis Sonntag und gehen mit den Daten zusammen raus.</figcaption>
+    </figure>
+    <p>Zwei Schutzregeln stecken im Ablauf: Liefert Garmin plötzlich null Fahrten, schreibt das Skript nichts und die Seite behält den alten Stand. Und besteht ein freigegebener Beitrag die automatische Prüfung nicht, bleibt er liegen, die Daten gehen trotzdem raus.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 3h4"/></svg> Aufwand</h2>
+    <p>Ende Oktober habe ich die Schnittstelle ausprobiert und 21 Abrufe getestet, am 8. November lief der Sync zum ersten Mal live. Mitte November habe ich ihn von täglich auf wöchentlich umgestellt, weil die freien Veröffentlichungen des Hostings aufgebraucht waren.</p>
+    <p>Insgesamt waren es etwa drei Stunden, mit viel KI-Unterstützung. Darin steckt auch das erstmalige Einrichten drumherum: Schlüssel, Geheimnisse in GitHub, der Zeitplan. Wer bei null anfängt und noch kein Repo und keine Website hat, braucht für die Voraussetzungen unten länger.</p>
+    <p>Kosten: keine laufenden. Der Schlüssel von Garmin ist kostenlos, anders als der Strava-Zugang, GitHub Actions ist für öffentliche Repos kostenlos, das Skript braucht nur Python.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg> Voraussetzungen und Infrastruktur</h2>
+    <p>Anders als Radfenster braucht der Garmin-Sync keinen eigenen Server. Er läuft komplett bei GitHub.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th>Baustein</th><th>Wofür</th><th>Kosten, Bedingungen</th></tr></thead>
+        <tbody>
+          <tr><td>Garmin-Radcomputer oder -Uhr</td><td>Zeichnet die Fahrten auf und lädt sie zu Garmin Connect</td><td>vorhanden</td></tr>
+          <tr><td>Garmin Connect Personal API</td><td>Liefert die eigenen Aktivitäten und die Originaldateien</td><td>Schlüssel für Einzelpersonen, nur für private, nicht-kommerzielle Nutzung</td></tr>
+          <tr><td>GitHub-Repo mit Actions</td><td>Speichert Code und Datei, führt den wöchentlichen Lauf aus, hält Schlüssel als Geheimnis</td><td>kostenlos für öffentliche Repos</td></tr>
+          <tr><td>Python 3</td><td>Das Skript, nur Standardbibliothek</td><td>kostenlos, Open Source</td></tr>
+          <tr><td>Statisches Hosting</td><td>Zeigt die Website, liest die Datei per JavaScript</td><td>bei mir Netlify, kostenloser Tarif mit begrenzten Deploys</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="post-meta">Bedingungen geprüft am 21.12.2026. Sie können sich ändern, vor dem Nachbau bei Garmin und GitHub nachlesen.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg> Fahrplan zum Nachbauen</h2>
+    <p>Der Weg in sieben Schritten. Namen, Schlüssel und Orte sind Platzhalter.</p>
+    <ol class="fahrplan">
+      <li><strong>Schlüssel holen.</strong> Im Garmin Connect Developer Program einen Personal API Key erzeugen. Die Laufzeit wählt man selbst, von 30 Tagen bis zu einem Jahr. Der Schlüssel wird nur einmal angezeigt: sofort in den Passwortmanager.</li>
+      <li><strong>Erinnerung setzen.</strong> Eine Woche vor Ablauf schickt Garmin eine Mail. Ich habe mir zusätzlich einen Kalendertermin gesetzt, denn ein abgelaufener Schlüssel heißt: Die Seite bleibt stehen. Mein erster Schlüssel hatte eine kurze Laufzeit, heute nehme ich ein Jahr.</li>
+      <li><strong>Repo und Geheimnis anlegen.</strong> Im GitHub-Repo unter den Einstellungen ein Secret <code>GARMIN_API_KEY</code> anlegen. Der Schlüssel steht nie im Code. Wer Pendelfahrten ausblenden will, legt die zwei Orte ebenfalls als Secret ab: <code>[ort-a]</code>, <code>[ort-b]</code>.</li>
+      <li><strong>Abrufen.</strong> Das Skript tauscht den Schlüssel gegen ein Zugangstoken, das 24 Stunden gilt, und holt die Aktivitätsliste seitenweise. Zwischen den Abrufen eine kleine Pause, Garmin nennt keine festen Grenzen.</li>
+      <li><strong>Filtern, dann rechnen.</strong> Erst alles Private entfernen, dann Summen und Kennzahlen bilden. Nur die Felder in die Datei schreiben, die die Seite wirklich braucht, keine Rohdaten durchreichen.</li>
+      <li><strong>Zeitplan.</strong> Eine GitHub Action mit festem Termin, bei mir wöchentlich zu einer krummen Minute. Sie committet nur, wenn sich etwas geändert hat.</li>
+      <li><strong>Anzeigen.</strong> Die Website lädt die Datei per JavaScript. Jede weitere Idee, ob Widget oder eigene Auswertung, liest dieselbe Datei.</li>
+    </ol>
+    <p>Der ganze Code ist öffentlich und darf als Vorlage dienen: das <a href="https://github.com/jaegrobo/wattbuero/blob/main/scripts/garmin_sync.py">Skript</a> und der <a href="https://github.com/jaegrobo/wattbuero/blob/main/.github/workflows/garmin-sync.yml">Zeitplan als GitHub Action</a>. Schlüssel und Pendelorte stehen nicht darin, die kommen aus den Secrets.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg> Ergebnis</h2>
+    <p>Der Sync läuft seit dem 8. November jeden Sonntag. Auf der Datei bauen heute die Trainingsseite, die Kilometer je Rad in der Ausrüstung, das Rad auf der Startseite und ein Widget auf dem iPhone auf. Bekannte Grenzen: Die Seite ist bis zu einer Woche alt. Ohne Uhr liefert die Schnittstelle keine Erholungsdaten, keinen Trainingsstatus und keine VO2max-Schätzung. Und Pendelfahrten aus der Zeit vor dem Umstieg fehlen.</p>
+    <p>Der Sync läuft fast unbemerkt und ruhig im Hintergrund und hält die Seite beim Trainingsfortschritt aktuell. Nacharbeiten musste ich bisher einmal: Den ersten Schlüssel hatten wir nur mit kurzer Laufzeit erzeugt, er musste erneuert werden.</p>
+
+    <h3>Was als Nächstes kommt</h3>
+    <ul>
+      <li><strong>Privates Cockpit auf dem Heimserver:</strong> Dieselbe Garmin-Schnittstelle, aber für die Werte, die nie öffentlich werden, etwa Erholung und Gewicht. Es läuft nur im Heimnetz, nicht auf dieser Seite. Das Bauprotokoll folgt, sobald es steht.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="frame">
+    <p class="name" aria-hidden="true">wattbuero</p>
+    <div class="zeile">
+      <span>Rennrad-Logbuch · Watt für Watt</span>
+      <nav aria-label="Rechtliches"><a href="../ueber.html">Über &amp; Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></nav>
+      <span>&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
