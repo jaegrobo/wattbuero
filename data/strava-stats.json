@@ -1,10 +1,10 @@
 {
   "rolling_28_days": {
-    "ride_count": 13,
-    "distance_km": 430.8,
-    "elevation_gain_m": 2092,
-    "moving_time_hours": 17.8,
-    "average_watts": 143,
+    "ride_count": 15,
+    "distance_km": 512.8,
+    "elevation_gain_m": 2824,
+    "moving_time_hours": 21.6,
+    "average_watts": 141,
     "commute": {
       "count": 0,
       "km_rounded": 0
@@ -123,13 +123,13 @@
     },
     {
       "ym": "2026-12",
-      "outdoor_km": 69.3,
-      "indoor_km": 79.2,
+      "outdoor_km": 200.0,
+      "indoor_km": 120.7,
       "commute_km": 0.0,
-      "elevation_m": 1314,
-      "rides": 7,
-      "hours": 6.6,
-      "avg_cadence": 85.2
+      "elevation_m": 2265,
+      "rides": 11,
+      "hours": 13.6,
+      "avg_cadence": 85.6
     }
   ],
   "sport_split": [
@@ -139,11 +139,11 @@
     },
     {
       "name": "Gravel",
-      "km": 2308.7
+      "km": 2439.4
     },
     {
       "name": "Virtual",
-      "km": 1449.0
+      "km": 1411.1
     },
     {
       "name": "E-Bike",
@@ -152,6 +152,42 @@
   ],
   "recent_activities": [
     {
+      "id": 21418808105,
+      "name": "ROUVY - Controlled Acceleration | Master's plan II",
+      "date": "2026-12-21T11:35:07Z",
+      "distance_km": 21.6,
+      "elevation_gain_m": 171,
+      "moving_time_min": 47,
+      "average_watts": 153.1
+    },
+    {
+      "id": 21388794199,
+      "name": "Gravel-Fahrt zur Mittagszeit",
+      "date": "2026-12-18T12:34:17Z",
+      "distance_km": 62.9,
+      "elevation_gain_m": 381,
+      "moving_time_min": 162,
+      "average_watts": 137.5
+    },
+    {
+      "id": 21378356529,
+      "name": "Gravel-Fahrt zur Mittagszeit",
+      "date": "2026-12-17T12:35:14Z",
+      "distance_km": 67.7,
+      "elevation_gain_m": 217,
+      "moving_time_min": 164,
+      "average_watts": 141.5
+    },
+    {
+      "id": 21357821593,
+      "name": "ROUVY - Zone 2 Done Right | Master's plan II",
+      "date": "2026-12-15T19:31:19Z",
+      "distance_km": 19.9,
+      "elevation_gain_m": 182,
+      "moving_time_min": 45,
+      "average_watts": 144.8
+    },
+    {
       "id": 21332153505,
       "name": "ROUVY - Lamayuru | india",
       "date": "2026-12-13T13:47:45Z",
@@ -159,43 +195,7 @@
       "elevation_gain_m": 478,
       "moving_time_min": 67,
       "average_watts": 123.9
-    },
-    {
-      "id": 21309357687,
-      "name": "ROUVY - Strynefjellet | Norway",
-      "date": "2026-12-11T15:13:39Z",
-      "distance_km": 9.8,
-      "elevation_gain_m": 311,
-      "moving_time_min": 48,
-      "average_watts": 120.5
-    },
-    {
-      "id": 21277202816,
-      "name": "ROUVY - Unlock Your Oxygen | Master's plan II",
-      "date": "2026-12-08T19:36:30Z",
-      "distance_km": 19.2,
-      "elevation_gain_m": 81,
-      "moving_time_min": 40,
-      "average_watts": 156.7
-    },
-    {
-      "id": 21238677628,
-      "name": "Gravel-Fahrt zur Mittagszeit",
-      "date": "2026-12-05T12:16:36Z",
-      "distance_km": 69.3,
-      "elevation_gain_m": 222,
-      "moving_time_min": 166,
-      "average_watts": 163.5
-    },
-    {
-      "id": 21228283258,
-      "name": "ROUVY - Group Ride: JUST FUN",
-      "date": "2026-12-04T17:58:59Z",
-      "distance_km": 16.1,
-      "elevation_gain_m": 86,
-      "moving_time_min": 26,
-      "average_watts": 154.4
     }
   ],
-  "generated_at": "2026-12-15T00:57:15.862369+00:00"
+  "generated_at": "2026-12-21T14:35:31.551127+00:00"
 }
