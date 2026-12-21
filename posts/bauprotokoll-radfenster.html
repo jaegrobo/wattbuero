@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Radfenster – jeden Abend die Ausfahrt-Fenster für morgen – wattlabor – wattbuero</title>
+<meta name="description" content="wattlabor, Bauprotokoll: Ein n8n-Workflow auf dem Heimserver gleicht Wetter, Kalender und Feiertage ab und schickt jeden Abend bis zu drei Zeitfenster für eine Ausfahrt aufs Handy.">
+<link rel="icon" href="../images/icons/favicon-giallo.ico" sizes="32x32" data-akzent>
+<link rel="icon" href="../images/icons/favicon-giallo.svg" type="image/svg+xml" data-akzent>
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon-giallo.png" data-akzent>
+<script src="../scripts/akzent.js"></script>
+<link rel="preload" href="../fonts/science-gothic-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/wb.css">
+<style>
+  .push-muster { max-width: 26rem; margin: 2rem 0; padding: 1rem 1.1rem; background: var(--panel, #131313);
+    border: 1px solid var(--line, #2a2a2a); border-left: 2px solid var(--marker, #f2c230);
+    font-family: var(--mono, "IBM Plex Mono", monospace); font-size: .9rem; line-height: 1.5; color: var(--ink, #ecebe6); }
+  .push-muster .kopf { display: flex; justify-content: space-between; color: var(--ink-faint, #8a8984); font-size: .8rem; margin-bottom: .5rem; }
+  .push-muster ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+  .push-muster .hinweis { color: var(--ink-dim, #a3a29c); }
+  .wb-icon { width: 1em; height: 1em; vertical-align: -.12em; margin-right: .15em; fill: none;
+    stroke: var(--marker, #f2c230); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h2 .wb-icon { width: .8em; height: .8em; }
+  .skizze { margin: 2rem 0; }
+  .skizze svg { width: 100%; height: auto; display: block; }
+  .skizze figcaption, .push-muster + figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); margin-top: .5rem; }
+  .push-reihe { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .push-reihe .push-muster { flex: 1 1 18rem; margin: 0; }
+  .skizze { overflow-x: auto; }
+  .skizze svg { min-width: 560px; }
+  .push-muster ol { padding-left: 1.4rem; margin-left: 0; }
+  .push-muster li, .push-muster p { font-family: var(--mono, "IBM Plex Mono", monospace); font-size: .85rem; }
+  .einstieg { display: grid; gap: 1.5rem; align-items: center; }
+  .einstieg-handy { margin: 0; max-width: 300px; order: -1; }
+  .einstieg-handy svg { width: 100%; height: auto; display: block; }
+  .einstieg-handy figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); }
+  @media (min-width: 760px) { .einstieg { grid-template-columns: 1fr 300px; } .einstieg-handy { order: 0; } }
+</style>
+</head>
+<body data-root="..">
+
+<header class="kopf">
+  <div class="frame">
+    <a class="marke" href="../index.html"><svg class="wortmarke" viewBox="27 42 1436 250" role="img" aria-label="wattbuero – zur Startseite"><path class="hl" fill-rule="evenodd" d="M321.8 171.0L319.0 174.8L310.5 194.0L310.8 195.2L412.2 195.5L416.5 197.0L418.2 198.8L418.8 201.0L414.0 212.0L412.5 213.2L321.0 213.2L313.8 214.5L302.2 219.5L294.2 226.5L291.2 230.8L274.5 267.2L273.2 271.8L273.5 276.5L276.5 282.8L279.5 285.5L283.8 287.8L292.5 289.8L419.5 289.5L462.2 190.2L463.0 182.0L462.2 178.5L460.0 174.5L455.0 171.0L447.2 169.0L328.0 168.8ZM317.5 258.8L323.8 244.0L326.5 241.5L330.5 239.8L400.5 239.5L401.8 240.8L394.0 259.2L391.0 261.5L322.8 261.8L319.2 261.0ZM29.8 276.5L32.2 281.2L37.2 285.5L44.2 288.5L51.5 289.8L120.2 289.5L130.8 286.5L140.5 280.8L144.5 284.5L149.8 287.5L158.8 289.8L222.2 289.8L230.0 288.5L236.0 286.5L242.5 283.2L247.0 279.8L251.8 274.8L254.8 270.0L296.5 177.2L297.2 174.2L296.5 170.2L295.8 169.2L263.8 169.2L260.5 172.0L224.0 253.5L221.8 257.2L218.0 259.8L215.0 260.8L170.8 260.8L166.8 257.2L167.2 252.2L203.5 170.2L202.0 169.0L166.5 169.0L164.5 171.2L129.2 251.5L126.2 256.0L121.0 259.5L116.5 260.8L75.2 260.8L71.8 257.8L71.8 254.5L109.8 169.5L103.8 168.8L72.8 169.0L69.0 175.0L30.5 260.5L28.8 266.2L28.8 272.5ZM717.0 170.5L637.5 170.0L636.8 168.8L651.8 135.0L621.5 134.5L617.8 136.2L614.2 140.0L589.0 194.5L589.5 195.8L592.5 196.0L593.0 197.5L563.0 265.5L562.2 274.0L565.0 281.5L568.5 285.0L573.0 287.5L582.2 289.8L661.2 289.5L673.2 263.5L672.8 262.8L610.8 262.8L607.0 261.5L605.0 258.5L605.8 255.2L631.0 197.0L632.5 196.0L704.8 196.0L706.0 195.0L710.5 186.0ZM589.8 170.0L523.2 169.8L522.2 168.2L537.0 134.2L500.2 134.0L474.2 193.8L474.0 195.5L475.0 197.8L446.2 264.0L445.0 272.2L446.0 277.0L448.2 281.5L454.5 286.5L465.8 289.8L532.8 289.5L544.2 263.0L492.5 262.8L489.5 261.5L487.0 258.2L511.0 199.5L513.8 195.8L578.0 195.8L587.5 177.0Z"/><path class="ak" fill-rule="evenodd" d="M1321.8 178.2L1316.2 183.8L1312.8 189.5L1279.5 265.5L1278.5 269.8L1278.5 275.2L1281.2 282.0L1284.5 285.2L1288.5 287.5L1298.2 289.8L1394.5 289.8L1405.0 287.5L1411.5 284.5L1418.2 279.5L1423.8 273.2L1427.2 267.2L1459.2 195.5L1460.2 191.5L1460.2 185.8L1457.2 178.5L1452.0 174.0L1441.5 171.0L1340.2 171.0L1330.8 173.2ZM1347.8 199.0L1354.2 196.8L1414.5 197.0L1416.8 197.8L1419.2 201.0L1418.5 204.0L1396.0 255.2L1392.2 260.0L1385.2 262.8L1324.8 262.8L1320.0 260.0L1319.5 257.2L1341.5 206.5L1343.8 202.5ZM1313.0 171.2L1238.8 171.0L1226.5 174.2L1218.5 179.2L1213.0 185.0L1209.8 190.8L1174.5 270.8L1167.2 289.5L1202.2 289.8L1240.8 203.2L1245.5 199.2L1249.8 197.8L1296.5 197.8L1306.0 184.0ZM1058.8 179.8L1052.2 186.5L1048.2 193.5L1016.5 265.5L1015.8 274.0L1019.0 282.0L1026.8 287.5L1036.5 289.8L1150.0 289.8L1162.2 263.2L1161.5 262.8L1060.5 263.0L1056.8 260.8L1056.0 259.2L1056.2 256.8L1061.8 244.8L1063.2 243.8L1150.2 243.8L1159.8 242.0L1167.0 238.8L1173.0 234.2L1177.5 228.2L1191.2 196.2L1192.5 191.2L1192.5 187.0L1191.2 181.8L1189.2 178.5L1184.0 174.0L1174.2 171.0L1081.8 171.0L1068.8 174.0ZM1074.8 217.0L1081.5 202.0L1084.2 199.5L1088.5 197.8L1146.0 197.5L1149.2 197.8L1152.2 200.5L1152.2 202.5L1147.0 214.8L1144.5 217.0L1141.5 218.0L1076.0 218.2ZM858.0 279.2L864.2 285.5L871.5 288.5L878.0 289.8L966.5 289.8L977.0 287.5L984.2 284.2L992.8 277.2L998.5 268.8L1041.2 171.5L1004.0 171.5L966.8 256.8L963.8 259.5L958.2 261.5L901.8 261.5L897.8 259.8L896.8 257.8L897.0 256.0L934.0 171.2L897.8 171.2L857.2 263.0L856.0 270.8L856.2 274.5ZM701.0 102.8L685.0 102.8L681.5 104.2L677.8 107.5L663.5 130.8L653.5 151.2L654.0 152.5L679.0 152.5L680.0 151.5L701.5 103.8ZM759.5 71.0L740.5 71.2L736.5 73.0L733.2 75.8L721.2 97.8L710.0 120.8L696.2 151.2L697.0 152.5L723.2 152.5L724.2 151.8L760.0 72.2ZM823.0 44.8L799.8 44.5L795.8 46.5L792.2 50.5L770.5 91.5L752.5 127.8L722.5 195.8L722.0 199.5L682.5 288.8L683.0 289.8L808.2 289.8L815.2 288.5L825.5 284.5L831.8 280.0L838.2 272.5L872.5 195.2L873.5 187.8L872.8 183.8L870.8 179.5L865.0 174.5L859.8 172.2L854.0 171.0L769.5 171.0L768.8 170.2L784.2 133.5L821.2 50.5ZM757.5 198.0L827.5 197.8L831.0 199.8L832.0 201.5L831.5 205.2L809.8 255.2L805.8 260.0L799.0 262.8L730.8 262.8L729.8 261.8L752.8 207.5Z"/></svg></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="../training.html">Training</a>
+      <a href="../wattlabor.html" aria-current="page">wattlabor</a>
+      <a href="../strecken.html">Strecken</a>
+      <a href="../ausruestung.html">Ausrüstung</a>
+      <a href="../ueber.html">Über</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="beitrag frame">
+    <a class="zurueck" href="../wattlabor.html">← wattlabor</a>
+    <h1>Radfenster – jeden Abend die Fenster für morgen</h1>
+    <p class="post-meta">Kategorie: wattlabor · Bauprotokoll · Dezember 2026</p>
+    <div class="einstieg">
+      <dl class="kerninfo beitrag-kern">
+        <div><dt>Datenquellen</dt><dd>3</dd></div>
+        <div><dt>Fenster max.</dt><dd>3</dd></div>
+        <div><dt>Tage Vorschau</dt><dd>2</dd></div>
+        <div><dt>Live seit</dt><dd>20.12.</dd></div>
+        <div><dt>min Aufwand ca.</dt><dd>30</dd></div>
+      </dl>
+      <figure class="einstieg-handy">
+        <svg viewBox="0 0 300 310" role="img" aria-labelledby="iph-t"><title id="iph-t">Nachgebaute Push-Nachricht von Radfenster auf einem iPhone-Sperrbildschirm, Beispielwerte</title>
+        <defs><linearGradient id="iph-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0d" stop-opacity="0"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient></defs>
+        <rect x="12" y="8" width="276" height="400" rx="46" fill="#131313" stroke="#2a2a2a" stroke-width="2"/>
+        <rect x="20" y="16" width="260" height="384" rx="40" fill="#0d0d0d"/>
+        <rect x="114" y="28" width="72" height="22" rx="11" fill="#000" stroke="#1e1e1e"/>
+        <text x="150" y="86" fill="#a3a29c" font-size="13" text-anchor="middle" font-family="IBM Plex Mono, monospace">Freitag</text>
+        <text x="150" y="104" fill="#8a8984" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Beispiel · fiktive Werte</text>
+        <rect x="30" y="128" width="240" height="122" rx="16" fill="#1c1c1c" stroke="#2a2a2a"/>
+        <rect x="42" y="141" width="24" height="24" rx="6" fill="none" style="stroke:var(--marker,#f2c230)" stroke-width="1.5"/>
+        <path d="M48 159v-8h12v8M54 151v8M48 155h12" fill="none" style="stroke:var(--marker,#f2c230)" stroke-width="1.3"/>
+        <text x="74" y="157" fill="#8a8984" font-size="10" font-family="IBM Plex Mono, monospace">RADFENSTER</text>
+        <text x="258" y="157" fill="#8a8984" font-size="10" text-anchor="end" font-family="IBM Plex Mono, monospace">jetzt</text>
+        <text x="42" y="188" fill="#ecebe6" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">2 Fenster für morgen</text>
+        <text x="42" y="203" fill="#ecebe6" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">und übermorgen</text>
+        <text x="42" y="222" fill="#a3a29c" font-size="10.5" font-family="IBM Plex Mono, monospace">Sa 8:00–12:30 · 4 °C · Wind 12</text>
+        <text x="42" y="238" fill="#a3a29c" font-size="10.5" font-family="IBM Plex Mono, monospace">So 10:00–13:00 · 2 °C · Glätte?</text>
+        <rect x="0" y="240" width="300" height="70" fill="url(#iph-fade)"/>
+      </svg>
+        <figcaption>So sieht das Ergebnis aus: nachgebaute Push mit erfundenen Werten.</figcaption>
+      </figure>
+    </div>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><path d="M12 17.2v.1"/></svg> Problem</h2>
+    <p>Im Winter ist die Frage nicht, ob ich fahren will, sondern wann es überhaupt geht. Dafür musste ich bisher drei Dinge nebeneinander halten: die Wettervorhersage, meinen Kalender und die Frage, ob morgen ein Werktag, ein Feiertag oder ein Urlaubstag ist. Werktags bleibt im Dezember nach Feierabend kaum Tageslicht, am Wochenende entscheidet das Wetter.</p>
+    <p>Bisher habe ich jeden Abend den privaten Kalender, den Arbeitskalender und die Wetter-App gegeneinander abgewogen, alles gleichzeitig. Dazu kam das Reinhören in die Beine, je nach Training und Intensität der Vortage. Bei so vielen Dingen auf einmal ging ein passendes Fenster leicht unter.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.5-.5-2.3z"/></svg> Lösung</h2>
+    <p>Radfenster ist ein Workflow in n8n, einem Werkzeug für Automatisierungen, das bei mir auf einem kleinen Heimserver läuft. Jeden Abend schickt er eine Push-Nachricht aufs Handy, mit bis zu drei Zeitfenstern für eine Ausfahrt morgen und übermorgen.</p>
+
+    <h3>Die drei Datenquellen</h3>
+    <ul>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.7 1.4A3.3 3.3 0 0 0 7 18z"/></svg> <strong>Wetter:</strong> Open-Meteo, eine freie Wetter-API, die ohne Konto und ohne Schlüssel auskommt. Daraus kommen Temperatur, Regenwahrscheinlichkeit, Wind, Böen und Sonnenuntergang.</li>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></svg> <strong>Kalender:</strong> mein Google-Kalender. Termine blockieren das Fenster, mit Puffer davor und danach. Ganztägige Einträge blockieren nicht.</li>
+      <li><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></svg> <strong>Feiertage:</strong> der öffentliche Feiertagskalender für Bayern. Ein Feiertag zählt wie ein Wochenendtag.</li>
+    </ul>
+
+
+    <figure class="skizze">
+      <svg viewBox="0 0 705 230" role="img" aria-labelledby="wf-t"><title id="wf-t">Vereinfachte Skizze des Radfenster-Workflows: Zeitplan, drei Abrufe, Regeln, Push</title><defs><marker id="pfeil" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a3a29c"/></marker></defs><rect x="10" y="91" width="130" height="48" fill="#131313" stroke="#2a2a2a"/><text x="22" y="112" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Zeitplan</text><text x="22" y="129" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">jeden Abend</text><rect x="190" y="16" width="150" height="48" fill="#131313" stroke="#2a2a2a"/><text x="202" y="37" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Wetter</text><text x="202" y="54" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Open-Meteo</text><rect x="190" y="91" width="150" height="48" fill="#131313" stroke="#2a2a2a"/><text x="202" y="112" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Kalender</text><text x="202" y="129" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">iCal [privat]</text><rect x="190" y="166" width="150" height="48" fill="#131313" stroke="#2a2a2a"/><text x="202" y="187" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Feiertage</text><text x="202" y="204" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Bundesland</text><rect x="390" y="91" width="180" height="48" fill="#131313" stroke="#2a2a2a"/><line x1="390" y1="91" x2="390" y2="139" style="stroke:var(--marker,#f2c230)" stroke-width="2"/><text x="402" y="112" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Regeln</text><text x="402" y="129" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Licht · Wetter · Termine</text><rect x="610" y="91" width="85" height="48" fill="#131313" stroke="#2a2a2a"/><text x="622" y="112" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Push</text><text x="622" y="129" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">ntfy</text><path d="M140 115 H165 V40 H186" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M140 115 H186" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M165 115 V190 H186" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M340 40 H365 V115 H386" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M340 115 H386" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M340 190 H365 V115" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/><path d="M570 115 H606" stroke="#a3a29c" stroke-width="1.2" fill="none" marker-end="url(#pfeil)"/></svg>
+      <figcaption>Skizze, vereinfacht. Der echte Workflow hat mehr Zwischenschritte.</figcaption>
+    </figure>
+
+    <h3>Die Regeln</h3>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th>Regel</th><th>Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Start werktags</td><td>ab Feierabend</td></tr>
+          <tr><td>Start Wochenende, Feiertag, Urlaub</td><td>ab 8:00</td></tr>
+          <tr><td>Ende</td><td>Sonnenuntergang, spätestens 20:00</td></tr>
+          <tr><td>Mindestlänge</td><td>2 Stunden</td></tr>
+          <tr><td>Puffer um Termine</td><td>30 Minuten</td></tr>
+          <tr><td>Temperatur</td><td>ab −5 °C, zusammen mit der Regenregel</td></tr>
+          <tr><td>Regen</td><td>November bis März ab 30 % Wahrscheinlichkeit ausgeschlossen, sonst nur als Angabe</td></tr>
+          <tr><td>Wind / Böen</td><td>bis 30 / 50 km/h</td></tr>
+          <tr><td>Nebel, Glätte</td><td>nur Hinweis, kein Ausschluss</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="skizze">
+      <svg viewBox="0 0 680 190" role="img" aria-labelledby="tag-t"><title id="tag-t">Beispieltag mit fiktiven Werten: ein Fenster von 8:00 bis 12:30</title><defs><pattern id="schraffur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2a2a2a" stroke-width="2"/></pattern></defs><text x="40" y="22" fill="#ecebe6" font-size="13" font-family="IBM Plex Mono, monospace">Beispiel-Samstag · fiktive Werte</text><rect x="40" y="40" width="600" height="56" fill="#0d0d0d" stroke="#1e1e1e"/><rect x="40" y="40" width="60" height="56" fill="url(#schraffur)"/><text x="70.0" y="72" fill="#8a8984" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">vor 8</text><rect x="370.0" y="40" width="30.0" height="56" fill="none" stroke="#a3a29c" stroke-dasharray="3 3"/><rect x="400" y="40" width="90.0" height="56" fill="#1c1c1c" stroke="#2a2a2a"/><text x="445.0" y="72" fill="#ecebe6" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">Termin</text><rect x="490.0" y="40" width="30.0" height="56" fill="none" stroke="#a3a29c" stroke-dasharray="3 3"/><rect x="520" y="40" width="90.0" height="56" fill="url(#schraffur)"/><text x="565.0" y="66" fill="#a3a29c" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Regen</text><text x="565.0" y="80" fill="#a3a29c" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">60 %</text><rect x="610.0" y="40" width="30.0" height="56" fill="url(#schraffur)"/><line x1="610.0" y1="34" x2="610.0" y2="100" stroke="#a3a29c"/><text x="610.0" y="30" fill="#a3a29c" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">Sonnenuntergang</text><line x1="40" y1="96" x2="40" y2="101" stroke="#2a2a2a"/><text x="40" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">7</text><line x1="100" y1="96" x2="100" y2="101" stroke="#2a2a2a"/><text x="100" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">8</text><line x1="160" y1="96" x2="160" y2="101" stroke="#2a2a2a"/><text x="160" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">9</text><line x1="220" y1="96" x2="220" y2="101" stroke="#2a2a2a"/><text x="220" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">10</text><line x1="280" y1="96" x2="280" y2="101" stroke="#2a2a2a"/><text x="280" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">11</text><line x1="340" y1="96" x2="340" y2="101" stroke="#2a2a2a"/><text x="340" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">12</text><line x1="400" y1="96" x2="400" y2="101" stroke="#2a2a2a"/><text x="400" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">13</text><line x1="460" y1="96" x2="460" y2="101" stroke="#2a2a2a"/><text x="460" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">14</text><line x1="520" y1="96" x2="520" y2="101" stroke="#2a2a2a"/><text x="520" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">15</text><line x1="580" y1="96" x2="580" y2="101" stroke="#2a2a2a"/><text x="580" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">16</text><line x1="640" y1="96" x2="640" y2="101" stroke="#2a2a2a"/><text x="640" y="116" fill="#8a8984" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">17</text><line x1="100" y1="136" x2="370.0" y2="136" style="stroke:var(--marker,#f2c230)" stroke-width="3"/><line x1="100" y1="130" x2="100" y2="142" style="stroke:var(--marker,#f2c230)" stroke-width="1.5"/><line x1="370.0" y1="130" x2="370.0" y2="142" style="stroke:var(--marker,#f2c230)" stroke-width="1.5"/><text x="235.0" y="160" fill="#ecebe6" font-size="12" text-anchor="middle" font-family="IBM Plex Mono, monospace">Fenster 8:00–12:30 · 4,5 h</text><text x="40" y="184" fill="#8a8984" font-size="10" font-family="IBM Plex Mono, monospace">gestrichelt: 30 min Puffer · schraffiert: gesperrt</text></svg>
+      <figcaption>So schneidet Radfenster einen Tag zu. Beispieltag mit erfundenen Werten.</figcaption>
+    </figure>
+    <p>Glätte schätzt der Workflow selbst ab: Frost plus Niederschlag in den zwölf Stunden davor ergibt einen Hinweis.</p>
+    <p>Die Grenzwerte sind meine. Für mich passen −5 °C in Kombination mit der Regenwahrscheinlichkeit. Wer Radfenster nachbaut, stellt sie so ein, wie es für ihn richtig ist. Das Reinhören in die Beine nimmt Radfenster mir nicht ab: Trainingsbelastung und Vortage wertet es nicht aus.</p>
+
+    <h3><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V11"/><path d="M4 11a8 8 0 0 1 16 0z"/></svg> Urlaub zählt wie Wochenende</h3>
+    <p>Steht im Kalender ein ganztägiger Eintrag mit „Urlaub“ im Titel, behandelt Radfenster den Tag wie einen Samstag: Start ab 8:00 statt nach Feierabend. Termine an dem Tag blockieren trotzdem. Dafür brauchte es keine neue Datenquelle, nur eine Regel mehr.</p>
+
+    <figure>
+      <div class="push-reihe">
+        <div class="push-muster" role="img" aria-label="Nachgebaute Beispiel-Nachricht mit zwei Zeitfenstern">
+          <div class="kopf"><span>Radfenster</span><span>Beispiel</span></div>
+          <strong>2 Fenster für morgen und übermorgen</strong>
+          <ol>
+            <li>Sa 8:00–12:30 · 4 °C · Wind 12 km/h</li>
+            <li>So 10:00–13:00 · 2 °C · Wind 18 km/h · <span class="hinweis">Glätte möglich</span></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>Nachgebaute Darstellung mit erfundenen Werten, kein Bildschirmfoto einer echten Nachricht.</figcaption>
+    </figure>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 3h4"/></svg> Aufwand</h2>
+    <p>Der erste Prototyp entstand am 19. Dezember, am 20. Dezember habe ich ihn auf den Versand am Vorabend umgebaut, die Urlaubsregel ergänzt und live geschaltet. Die Logik wurde vor dem ersten echten Lauf mit Testdaten geprüft.</p>
+    <p>Mit KI-Unterstützung und der Infrastruktur, die ich schon hatte (Heimserver, n8n, ntfy), waren es etwa 30 Minuten. Wer bei null anfängt, braucht für die Voraussetzungen unten deutlich länger.</p>
+    <p>Kosten: Wer geeignete Hardware hat, baut alles mit kostenlosen Werkzeugen. Die Lizenzbedingungen dazu stehen unten bei den Voraussetzungen.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg> Voraussetzungen und Infrastruktur</h2>
+    <p>Radfenster setzt einiges voraus. Damit das Bauprotokoll nicht nur für Eingeweihte taugt, hier das Fundament, auf dem es läuft. Adressen, Zugänge und Namen sind bewusst Platzhalter.</p>
+
+    <h3>Was man braucht</h3>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th>Baustein</th><th>Wofür</th><th>Kosten, Lizenz</th></tr></thead>
+        <tbody>
+          <tr><td>Rechner, der dauerhaft läuft</td><td>Führt den Workflow jeden Abend aus. Bei mir ein älterer Laptop mit Linux, ein Mini-PC oder Raspberry Pi tut es auch</td><td>vorhandene Hardware</td></tr>
+          <tr><td>Docker</td><td>Startet n8n als Container, ohne Installation ins System</td><td>kostenlos, Open Source</td></tr>
+          <tr><td>n8n, selbst betrieben</td><td>Zeitplan, Datenabruf, Regeln, Versand</td><td>kostenlos für private und nicht-kommerzielle Nutzung (Sustainable Use License)</td></tr>
+          <tr><td>ntfy</td><td>Schickt die Nachricht als Push aufs Handy (App für iOS und Android)</td><td>kostenlos, Open Source (Apache 2.0 / GPLv2); öffentlicher Server oder selbst betrieben</td></tr>
+          <tr><td>Open-Meteo</td><td>Wettervorhersage, ohne Konto und Schlüssel</td><td>kostenlos für nicht-kommerzielle Nutzung, Daten unter CC BY 4.0</td></tr>
+          <tr><td>Google-Kalender</td><td>Eigene Termine über die private iCal-Adresse</td><td>kostenlos</td></tr>
+          <tr><td>Feiertagskalender</td><td>Feiertage des eigenen Bundeslands, als öffentlicher Kalender</td><td>kostenlos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="post-meta">Lizenzstand geprüft am 21.12.2026. Bedingungen können sich ändern, vor dem Nachbau bei n8n, ntfy und Open-Meteo nachlesen.</p>
+
+    <h3>So hängt es zusammen</h3>
+    <ol>
+      <li><strong>Zeitplan:</strong> n8n startet den Workflow jeden Abend.</li>
+      <li><strong>Abrufen:</strong> Wettervorhersage für den eigenen Startpunkt, Termine aus dem Kalender, Feiertage.</li>
+      <li><strong>Auswerten:</strong> Die Regeln aus der Tabelle oben schneiden die freien Zeiten zu, prüfen Wetter und Licht und behalten bis zu drei Fenster.</li>
+      <li><strong>Senden:</strong> n8n schickt das Ergebnis an einen ntfy-Kanal, das Handy zeigt es als Push.</li>
+    </ol>
+
+    <h3>Einrichten in Kürze</h3>
+    <ul>
+      <li>Docker auf dem Rechner installieren und n8n nach der offiziellen Vorlage starten. n8n ist danach im Heimnetz unter <code>http://[server]:[port]</code> erreichbar, nicht offen im Internet.</li>
+      <li>ntfy-App aufs Handy, einen Kanal mit schwer zu erratendem Namen anlegen: <code>[eigener-kanal]</code>. Wer den Namen kennt, kann mitlesen.</li>
+      <li>Im Google-Kalender die private iCal-Adresse kopieren und in n8n als Zugang hinterlegen, nicht im Workflow-Text. Die Adresse ist so geheim wie ein Passwort.</li>
+      <li>Für Open-Meteo die Koordinaten des eigenen Startpunkts eintragen: <code>[breite]</code>, <code>[länge]</code>. Die Werte gehören in keinen Screenshot.</li>
+      <li>Regeln und Grenzwerte auf die eigenen Gewohnheiten setzen, dann einen Testlauf von Hand starten.</li>
+    </ul>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg> Ergebnis</h2>
+    <p>Radfenster läuft seit dem 20. Dezember jeden Abend. Drei Grenzen sind bekannt: Der Arbeitskalender ist noch nicht angebunden, nur der private. Seltene Serientermine wie „jeder zweite Dienstag im Monat“ werden nur gemeldet, nicht ausgewertet. Und werktags gibt es im Winter praktisch kein Fenster, weil es nach Feierabend schon dunkel ist.</p>
+    <p>Erste Läufe, Bilanz folgt.</p>
+
+    <h3>Was als Nächstes kommt</h3>
+    <ul>
+      <li>Regeln nach einigen Wochen Praxis nachschärfen</li>
+      <li>Radsport-Radar: meldet neue und geänderte Radmarathons. Das Bauprotokoll folgt, sobald es einige echte Läufe hinter sich hat.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="frame">
+    <p class="name" aria-hidden="true">wattbuero</p>
+    <div class="zeile">
+      <span>Rennrad-Logbuch · Watt für Watt</span>
+      <nav aria-label="Rechtliches"><a href="../ueber.html">Über &amp; Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></nav>
+      <span>&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
