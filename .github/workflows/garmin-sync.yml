@@ -67,5 +67,7 @@ jobs:
             echo "Nichts zu pushen."
             exit 0
           fi
-          git pull --rebase origin main
+          # Merge statt Rebase: Ein Rebase würde die Queue-Commits umschreiben. Dann kennt main sie
+          # nicht mehr, und die nächste Queue scheitert am Merge (passiert am 21.12.2026).
+          git pull --no-rebase --no-edit origin main
           git push
