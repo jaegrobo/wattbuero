@@ -1,13 +1,13 @@
 {
  "source": "garmin",
- "generated_at": "2026-12-21T10:28:46+00:00",
+ "generated_at": "2026-12-27T11:07:24+00:00",
  "rolling_28_days": {
-  "ride_count": 14,
-  "distance_km": 491.1,
-  "elevation_gain_m": 2653,
-  "moving_time_hours": 20.8,
-  "average_watts": 161,
-  "tss": 1050,
+  "ride_count": 13,
+  "distance_km": 357.2,
+  "elevation_gain_m": 2761,
+  "moving_time_hours": 14.8,
+  "average_watts": 158,
+  "tss": 761,
   "commute": null
  },
  "monthly": [
@@ -146,20 +146,20 @@
   {
    "ym": "2026-12",
    "outdoor_km": 200.0,
-   "indoor_km": 99.1,
+   "indoor_km": 157.2,
    "commute_km": 0,
-   "elevation_m": 2094,
-   "rides": 10,
-   "hours": 12.7,
-   "tss": 649,
+   "elevation_m": 2761,
+   "rides": 13,
+   "hours": 14.8,
+   "tss": 761,
    "best20_w": 186,
-   "kwh": 2.05
+   "kwh": 2.36
   }
  ],
  "year": {
   "jahr": 2026,
-  "distance_km": 7956.7,
-  "rides": 165,
+  "distance_km": 8014.8,
+  "rides": 168,
   "laengste_fahrt": {
    "distance_km": 242.3,
    "date": "2026-07-26"
@@ -168,53 +168,17 @@
    "aeroscoop": 2608,
    "cube": 1857,
    "gazzetta": 99,
-   "rolle": 1156,
+   "rolle": 1214,
    "rose": 2236
   }
  },
  "load": {
-  "ctl": 34.4,
-  "atl": 32.6,
-  "tsb": -2.7,
-  "zustand": "Produktiv",
+  "ctl": 32.1,
+  "atl": 20.2,
+  "tsb": 9.3,
+  "zustand": "Frisch",
   "eingeschwungen": true,
   "serie_84": [
-   {
-    "d": "2026-09-29",
-    "ctl": 47.6,
-    "atl": 17.5,
-    "tsb": 28.3
-   },
-   {
-    "d": "2026-09-30",
-    "ctl": 46.5,
-    "atl": 15.0,
-    "tsb": 30.1
-   },
-   {
-    "d": "2026-10-01",
-    "ctl": 45.3,
-    "atl": 12.9,
-    "tsb": 31.5
-   },
-   {
-    "d": "2026-10-02",
-    "ctl": 44.3,
-    "atl": 11.0,
-    "tsb": 32.5
-   },
-   {
-    "d": "2026-10-03",
-    "ctl": 43.2,
-    "atl": 9.4,
-    "tsb": 33.2
-   },
-   {
-    "d": "2026-10-04",
-    "ctl": 42.2,
-    "atl": 8.1,
-    "tsb": 33.8
-   },
    {
     "d": "2026-10-05",
     "ctl": 41.2,
@@ -679,14 +643,50 @@
    },
    {
     "d": "2026-12-21",
-    "ctl": 34.4,
-    "atl": 32.6,
+    "ctl": 35.5,
+    "atl": 39.1,
     "tsb": -2.7
+   },
+   {
+    "d": "2026-12-22",
+    "ctl": 35.5,
+    "atl": 38.8,
+    "tsb": -3.6
+   },
+   {
+    "d": "2026-12-23",
+    "ctl": 35.4,
+    "atl": 37.5,
+    "tsb": -3.3
+   },
+   {
+    "d": "2026-12-24",
+    "ctl": 34.5,
+    "atl": 32.1,
+    "tsb": -2.1
+   },
+   {
+    "d": "2026-12-25",
+    "ctl": 33.7,
+    "atl": 27.5,
+    "tsb": 2.4
+   },
+   {
+    "d": "2026-12-26",
+    "ctl": 32.9,
+    "atl": 23.6,
+    "tsb": 6.2
+   },
+   {
+    "d": "2026-12-27",
+    "ctl": 32.1,
+    "atl": 20.2,
+    "tsb": 9.3
    }
   ],
   "abdeckung_28": {
-   "mit_tss": 14,
-   "fahrten": 14
+   "mit_tss": 13,
+   "fahrten": 13
   }
  },
  "power_curve": {
@@ -742,6 +742,45 @@
  },
  "recent_activities": [
   {
+   "id": 25485067573,
+   "name": "ROUVY - DATEV Challenge Roth | Germany 40 km",
+   "date": "2026-12-23",
+   "distance_km": 16.2,
+   "elevation_gain_m": 218,
+   "moving_time_min": 38,
+   "average_watts": 141.0,
+   "np": 146.0,
+   "tss": 29,
+   "indoor": true,
+   "rad": "rolle"
+  },
+  {
+   "id": 25470668099,
+   "name": "ROUVY - La Junta to Puyuhuapi | Patagonia",
+   "date": "2026-12-22",
+   "distance_km": 20.2,
+   "elevation_gain_m": 278,
+   "moving_time_min": 41,
+   "average_watts": 155.0,
+   "np": 158.0,
+   "tss": 37,
+   "indoor": true,
+   "rad": "rolle"
+  },
+  {
+   "id": 25461387071,
+   "name": "ROUVY - Controlled Acceleration | Master's plan II ",
+   "date": "2026-12-21",
+   "distance_km": 21.6,
+   "elevation_gain_m": 171,
+   "moving_time_min": 47,
+   "average_watts": 153.0,
+   "np": 164.0,
+   "tss": 46,
+   "indoor": true,
+   "rad": "rolle"
+  },
+  {
    "id": 25434629926,
    "name": "Essenbach Gravel/Offroad-Radfahren",
    "date": "2026-12-18",
@@ -766,45 +805,6 @@
    "tss": 135,
    "indoor": false,
    "rad": "rose"
-  },
-  {
-   "id": 25406764490,
-   "name": "ROUVY - Zone 2 Done Right | Master's plan II ",
-   "date": "2026-12-15",
-   "distance_km": 19.9,
-   "elevation_gain_m": 182,
-   "moving_time_min": 45,
-   "average_watts": 145.0,
-   "np": 148.0,
-   "tss": 36,
-   "indoor": true,
-   "rad": "rolle"
-  },
-  {
-   "id": 25383390608,
-   "name": "ROUVY - Lamayuru | india",
-   "date": "2026-12-13",
-   "distance_km": 12.6,
-   "elevation_gain_m": 478,
-   "moving_time_min": 66,
-   "average_watts": 124.0,
-   "np": 125.0,
-   "tss": 38,
-   "indoor": true,
-   "rad": "rolle"
-  },
-  {
-   "id": 25363525726,
-   "name": "ROUVY - Strynefjellet | Norway",
-   "date": "2026-12-11",
-   "distance_km": 9.8,
-   "elevation_gain_m": 311,
-   "moving_time_min": 48,
-   "average_watts": 120.0,
-   "np": 122.0,
-   "tss": 26,
-   "indoor": true,
-   "rad": "rolle"
   }
  ],
  "weekly": [
@@ -1086,13 +1086,13 @@
   {
    "woche": "2026-W52",
    "start": "2026-12-21",
-   "km": 0.0,
-   "hours": 0.0,
+   "km": 58.1,
+   "hours": 2.1,
    "outdoor_hours": 0.0,
-   "indoor_hours": 0.0,
-   "elevation_m": 0,
-   "tss": 0,
-   "rides": 0
+   "indoor_hours": 2.1,
+   "elevation_m": 667,
+   "tss": 112,
+   "rides": 3
   }
  ],
  "long_rides": [
@@ -1140,14 +1140,14 @@
   "2026-09": 3.87,
   "2026-10": 0.44,
   "2026-11": 3.81,
-  "2026-12": 2.05
+  "2026-12": 2.36
  },
  "energie": {
-  "jahr_kwh": 39.5,
+  "jahr_kwh": 39.8,
   "vorjahr_bis_heute_kwh": null,
   "abdeckung": {
-   "mit_leistung": 136,
-   "fahrten": 165
+   "mit_leistung": 139,
+   "fahrten": 168
   }
  }
 }
