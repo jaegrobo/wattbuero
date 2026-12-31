@@ -225,6 +225,8 @@ a { color: inherit; }
 }
 .fuss a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .fuss a:hover { text-decoration-color: var(--marker); }
+.social { white-space: nowrap; }
+.social svg { width: 1.15em; height: 1.15em; margin-right: .45em; vertical-align: -.2em; fill: currentColor; overflow: visible; }
 
 @media (max-width: 760px) {
   .liste a { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); }
@@ -389,7 +391,7 @@ a { color: inherit; }
 .ueber h2, .impressum-block h2 { margin: 0; font: 700 clamp(22px, 2.4vw, 28px)/1.1 var(--display); font-stretch: var(--stretch-number); }
 .ueber p { margin: 0; max-width: 65ch; font-size: 18px; }
 .ueber p.klein { font-size: 16px; color: var(--ink-dim); }
-.ueber a { text-decoration: underline; text-decoration-color: var(--marker); text-underline-offset: 4px; }
+.ueber a, .impressum a { text-decoration: underline; text-decoration-color: var(--marker); text-underline-offset: 4px; }
 .datenschutz { padding-block: var(--s5) var(--s5); border-top: 1px solid var(--line-soft); }
 .datenschutz h2 { display: flex; gap: var(--s3); align-items: baseline; }
 .datenschutz h2 .nr { font: 600 13px var(--mono); letter-spacing: .1em; color: var(--ink-dim); }
