@@ -60,9 +60,10 @@ OUT = ROOT / "data" / "garmin-stats.json"
 CACHE = ROOT / "data" / "garmin-cache.json"
 START = ROOT / "index.html"
 # Räder mit eigenem Startbild (images/start/hero-<rad>-16x9 und -mobil, je jpg und webp).
-# Ohne Eintrag (Cube: noch keine Fotos) bleibt das bisherige Startbild stehen.
+# Ohne Eintrag bleibt das bisherige Startbild stehen.
 STARTBILDER = {
     "aeroscoop": "Cinelli Aeroscoop in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
+    "cube": "Cube Agree C:62 SLX in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
     "gazzetta": "Cinelli Gazzetta della Strada in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
     "rose": "Rose Backroad FF in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
 }
