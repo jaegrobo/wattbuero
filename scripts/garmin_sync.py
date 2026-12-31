@@ -58,6 +58,14 @@ PAGE = 100
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "garmin-stats.json"
 CACHE = ROOT / "data" / "garmin-cache.json"
+START = ROOT / "index.html"
+# Räder mit eigenem Startbild (images/start/hero-<rad>-16x9 und -mobil, je jpg und webp).
+# Ohne Eintrag (Cube: noch keine Fotos) bleibt das bisherige Startbild stehen.
+STARTBILDER = {
+    "aeroscoop": "Cinelli Aeroscoop in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
+    "gazzetta": "Cinelli Gazzetta della Strada in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
+    "rose": "Rose Backroad FF in Schwarz-Weiß: Lenker und Steuerrohr vor dunklem Hintergrund",
+}
 BIKES = ROOT / "scripts" / "garmin_bikes.json"
 
 INDOOR_TYPES = {"virtual_ride", "indoor_cycling"}
@@ -561,6 +569,14 @@ def assign_bikes(H, acts, cache, cfg, fit_loader):
     return geladen
 
 
+def startbild(html, rad):
+    """Setzt Dateinamen und Alternativtext des Startbilds auf das zuletzt draußen gefahrene Rad."""
+    if rad not in STARTBILDER:
+        return html
+    html = re.sub(r"(images/start/hero-)[a-z]+(-(?:16x9|mobil)\.)", rf"\g<1>{rad}\g<2>", html)
+    return re.sub(r'(<img src="images/start/hero-[^>]*? alt=")[^"]*', rf"\g<1>{STARTBILDER[rad]}", html)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--discover", action="store_true", help="Seriennummern der letzten Fahrten anzeigen")
@@ -624,6 +640,10 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(stats, ensure_ascii=False, indent=1) + "\n")
     CACHE.write_text(json.dumps(dict(sorted(cache.items())), indent=0) + "\n")
+    html = START.read_text(encoding="utf-8")
+    neu = startbild(html, (stats["last_bike"] or {}).get("rad"))
+    if neu != html:
+        START.write_text(neu, encoding="utf-8")
     r = stats["rolling_28_days"]
     pendel = sum(1 for a in acts if is_cycling(a) and is_commute(a, zonen))
     print(f"Pendelfahrten erkannt (nur Anzahl, {HISTORY_DAYS} Tage): {pendel}"
