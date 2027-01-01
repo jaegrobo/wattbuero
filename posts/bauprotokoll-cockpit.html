@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cockpit – Fragen an meine Fahrten – wattlabor – wattbuero</title>
+<meta name="description" content="wattlabor, Bauprotokoll: Mein privates Trainings-Cockpit auf dem Heimserver. Jeder Bereich beantwortet eine Frage und sagt dazu, was er nicht weiß. Mit Aufbau, Grenzen und Fahrplan zum Nachbauen.">
+<link rel="icon" href="../images/icons/favicon-giallo.ico" sizes="32x32" data-akzent>
+<link rel="icon" href="../images/icons/favicon-giallo.svg" type="image/svg+xml" data-akzent>
+<link rel="apple-touch-icon" href="../images/icons/apple-touch-icon-giallo.png" data-akzent>
+<script src="../scripts/akzent.js"></script>
+<link rel="preload" href="../fonts/science-gothic-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/wb.css">
+<style>
+  .push-muster { max-width: 26rem; margin: 2rem 0; padding: 1rem 1.1rem; background: var(--panel, #131313);
+    border: 1px solid var(--line, #2a2a2a); border-left: 2px solid var(--marker, #f2c230);
+    font-family: var(--mono, "IBM Plex Mono", monospace); font-size: .85rem; line-height: 1.5; color: var(--ink, #ecebe6); white-space: pre; overflow-x: auto; }
+  .push-muster .kopf { display: flex; justify-content: space-between; color: var(--ink-faint, #8a8984); font-size: .8rem; margin-bottom: .5rem; white-space: normal; }
+  .push-muster .d { color: var(--ink-faint, #8a8984); }
+  .wb-icon { width: 1em; height: 1em; vertical-align: -.12em; margin-right: .15em; fill: none;
+    stroke: var(--marker, #f2c230); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  h2 .wb-icon { width: .8em; height: .8em; }
+  .skizze { margin: 2rem 0; overflow-x: auto; }
+  .skizze svg { width: 100%; height: auto; display: block; min-width: 560px; }
+  .skizze figcaption, .push-muster + figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); margin-top: .5rem; }
+  .einstieg { display: grid; gap: 1.5rem; align-items: center; }
+  .einstieg-handy { margin: 0; max-width: 300px; order: -1; }
+  .einstieg-handy svg { width: 100%; height: auto; display: block; }
+  .einstieg-handy figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); }
+  @media (min-width: 760px) { .einstieg { grid-template-columns: 1fr 300px; } .einstieg-handy { order: 0; } }
+  .fahrplan { counter-reset: schritt; list-style: none; padding-left: 0; }
+  .fahrplan > li { counter-increment: schritt; position: relative; padding-left: 3rem; margin-bottom: 1.4rem; }
+  .fahrplan > li::before { content: counter(schritt, decimal-leading-zero); position: absolute; left: 0; top: 0;
+    font-family: var(--mono, monospace); color: var(--marker, #f2c230); font-size: 1.1rem; }
+  /* Ansichten aus dem Cockpit: Farbe trägt hier Bedeutung, deshalb ohne den Foto-Filter */
+  .ansicht { margin: 2rem 0; }
+  .beitrag .ansicht img { filter: none; max-height: none; object-fit: contain; max-width: 860px; margin: 0; display: block; }
+  .ansicht figcaption { font-family: var(--mono, monospace); font-size: .8rem; color: var(--ink-faint, #8a8984); margin-top: .5rem; max-width: 80ch; }
+  .beitrag .fragen td, .beitrag .fragen th { text-align: left; }
+  @media (max-width: 600px) { /* drei Spalten passen nicht aufs Handy: je Zeile untereinander */
+    .beitrag .fragen thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .beitrag .fragen table, .beitrag .fragen tbody, .beitrag .fragen tr, .beitrag .fragen td { display: block; width: auto; }
+    .beitrag .fragen tr { padding: .8rem 0; border-bottom: 1px solid var(--line, #2a2a2a); }
+    .beitrag .fragen td { padding: .1rem 0; border: 0; white-space: normal; font-size: 15px; }
+    .beitrag .fragen td:first-child { color: var(--ink, #ecebe6); font-weight: 600; }
+    .beitrag .fragen td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-faint, #8a8984); }
+  }
+</style>
+</head>
+<body data-root="..">
+
+<header class="kopf">
+  <div class="frame">
+    <a class="marke" href="../index.html"><svg class="wortmarke" viewBox="27 42 1436 250" role="img" aria-label="wattbuero – zur Startseite"><path class="hl" fill-rule="evenodd" d="M321.8 171.0L319.0 174.8L310.5 194.0L310.8 195.2L412.2 195.5L416.5 197.0L418.2 198.8L418.8 201.0L414.0 212.0L412.5 213.2L321.0 213.2L313.8 214.5L302.2 219.5L294.2 226.5L291.2 230.8L274.5 267.2L273.2 271.8L273.5 276.5L276.5 282.8L279.5 285.5L283.8 287.8L292.5 289.8L419.5 289.5L462.2 190.2L463.0 182.0L462.2 178.5L460.0 174.5L455.0 171.0L447.2 169.0L328.0 168.8ZM317.5 258.8L323.8 244.0L326.5 241.5L330.5 239.8L400.5 239.5L401.8 240.8L394.0 259.2L391.0 261.5L322.8 261.8L319.2 261.0ZM29.8 276.5L32.2 281.2L37.2 285.5L44.2 288.5L51.5 289.8L120.2 289.5L130.8 286.5L140.5 280.8L144.5 284.5L149.8 287.5L158.8 289.8L222.2 289.8L230.0 288.5L236.0 286.5L242.5 283.2L247.0 279.8L251.8 274.8L254.8 270.0L296.5 177.2L297.2 174.2L296.5 170.2L295.8 169.2L263.8 169.2L260.5 172.0L224.0 253.5L221.8 257.2L218.0 259.8L215.0 260.8L170.8 260.8L166.8 257.2L167.2 252.2L203.5 170.2L202.0 169.0L166.5 169.0L164.5 171.2L129.2 251.5L126.2 256.0L121.0 259.5L116.5 260.8L75.2 260.8L71.8 257.8L71.8 254.5L109.8 169.5L103.8 168.8L72.8 169.0L69.0 175.0L30.5 260.5L28.8 266.2L28.8 272.5ZM717.0 170.5L637.5 170.0L636.8 168.8L651.8 135.0L621.5 134.5L617.8 136.2L614.2 140.0L589.0 194.5L589.5 195.8L592.5 196.0L593.0 197.5L563.0 265.5L562.2 274.0L565.0 281.5L568.5 285.0L573.0 287.5L582.2 289.8L661.2 289.5L673.2 263.5L672.8 262.8L610.8 262.8L607.0 261.5L605.0 258.5L605.8 255.2L631.0 197.0L632.5 196.0L704.8 196.0L706.0 195.0L710.5 186.0ZM589.8 170.0L523.2 169.8L522.2 168.2L537.0 134.2L500.2 134.0L474.2 193.8L474.0 195.5L475.0 197.8L446.2 264.0L445.0 272.2L446.0 277.0L448.2 281.5L454.5 286.5L465.8 289.8L532.8 289.5L544.2 263.0L492.5 262.8L489.5 261.5L487.0 258.2L511.0 199.5L513.8 195.8L578.0 195.8L587.5 177.0Z"/><path class="ak" fill-rule="evenodd" d="M1321.8 178.2L1316.2 183.8L1312.8 189.5L1279.5 265.5L1278.5 269.8L1278.5 275.2L1281.2 282.0L1284.5 285.2L1288.5 287.5L1298.2 289.8L1394.5 289.8L1405.0 287.5L1411.5 284.5L1418.2 279.5L1423.8 273.2L1427.2 267.2L1459.2 195.5L1460.2 191.5L1460.2 185.8L1457.2 178.5L1452.0 174.0L1441.5 171.0L1340.2 171.0L1330.8 173.2ZM1347.8 199.0L1354.2 196.8L1414.5 197.0L1416.8 197.8L1419.2 201.0L1418.5 204.0L1396.0 255.2L1392.2 260.0L1385.2 262.8L1324.8 262.8L1320.0 260.0L1319.5 257.2L1341.5 206.5L1343.8 202.5ZM1313.0 171.2L1238.8 171.0L1226.5 174.2L1218.5 179.2L1213.0 185.0L1209.8 190.8L1174.5 270.8L1167.2 289.5L1202.2 289.8L1240.8 203.2L1245.5 199.2L1249.8 197.8L1296.5 197.8L1306.0 184.0ZM1058.8 179.8L1052.2 186.5L1048.2 193.5L1016.5 265.5L1015.8 274.0L1019.0 282.0L1026.8 287.5L1036.5 289.8L1150.0 289.8L1162.2 263.2L1161.5 262.8L1060.5 263.0L1056.8 260.8L1056.0 259.2L1056.2 256.8L1061.8 244.8L1063.2 243.8L1150.2 243.8L1159.8 242.0L1167.0 238.8L1173.0 234.2L1177.5 228.2L1191.2 196.2L1192.5 191.2L1192.5 187.0L1191.2 181.8L1189.2 178.5L1184.0 174.0L1174.2 171.0L1081.8 171.0L1068.8 174.0ZM1074.8 217.0L1081.5 202.0L1084.2 199.5L1088.5 197.8L1146.0 197.5L1149.2 197.8L1152.2 200.5L1152.2 202.5L1147.0 214.8L1144.5 217.0L1141.5 218.0L1076.0 218.2ZM858.0 279.2L864.2 285.5L871.5 288.5L878.0 289.8L966.5 289.8L977.0 287.5L984.2 284.2L992.8 277.2L998.5 268.8L1041.2 171.5L1004.0 171.5L966.8 256.8L963.8 259.5L958.2 261.5L901.8 261.5L897.8 259.8L896.8 257.8L897.0 256.0L934.0 171.2L897.8 171.2L857.2 263.0L856.0 270.8L856.2 274.5ZM701.0 102.8L685.0 102.8L681.5 104.2L677.8 107.5L663.5 130.8L653.5 151.2L654.0 152.5L679.0 152.5L680.0 151.5L701.5 103.8ZM759.5 71.0L740.5 71.2L736.5 73.0L733.2 75.8L721.2 97.8L710.0 120.8L696.2 151.2L697.0 152.5L723.2 152.5L724.2 151.8L760.0 72.2ZM823.0 44.8L799.8 44.5L795.8 46.5L792.2 50.5L770.5 91.5L752.5 127.8L722.5 195.8L722.0 199.5L682.5 288.8L683.0 289.8L808.2 289.8L815.2 288.5L825.5 284.5L831.8 280.0L838.2 272.5L872.5 195.2L873.5 187.8L872.8 183.8L870.8 179.5L865.0 174.5L859.8 172.2L854.0 171.0L769.5 171.0L768.8 170.2L784.2 133.5L821.2 50.5ZM757.5 198.0L827.5 197.8L831.0 199.8L832.0 201.5L831.5 205.2L809.8 255.2L805.8 260.0L799.0 262.8L730.8 262.8L729.8 261.8L752.8 207.5Z"/></svg></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="../training.html">Training</a>
+      <a href="../wattlabor.html" aria-current="page">wattlabor</a>
+      <a href="../strecken.html">Strecken</a>
+      <a href="../ausruestung.html">Ausrüstung</a>
+      <a href="../ueber.html">Über</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="beitrag frame">
+    <a class="zurueck" href="../wattlabor.html">← wattlabor</a>
+    <h1>Cockpit – Fragen an meine Fahrten</h1>
+    <p class="post-meta">Kategorie: wattlabor · Bauprotokoll · Januar 2027</p>
+    <dl class="kerninfo beitrag-kern">
+      <div><dt>Bereiche</dt><dd>10</dd></div>
+      <div><dt>Läufe am Tag</dt><dd>5</dd></div>
+      <div><dt>Datenquelle</dt><dd>1</dd></div>
+      <div><dt>Läuft seit</dt><dd>26.12.</dd></div>
+    </dl>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><path d="M12 17.2v.1"/></svg> Problem</h2>
+    <p>Mein Radcomputer zeichnet zu jeder Fahrt Tempo, Höhe und Trittfrequenz auf, dazu Leistung und Puls, wenn ein Sensor dabei ist. An Zahlen fehlt es also nicht. Was fehlt, sind Antworten: Hat die Fahrt etwas gebracht? Bin ich stärker als im Herbst? Und war ich auf der Hausrunde schneller, oder hatte ich nur Rückenwind?</p>
+    <p>Dazu kommt: Die <a href="../training.html">Trainingsseite</a> hier ist öffentlich. Puls und Schlaf haben dort nichts verloren. Solche Werte brauchen einen zweiten, privaten Ort.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.5-.5-2.3z"/></svg> Lösung</h2>
+    <p>Das Cockpit ist eine einzelne Webseite auf meinem Heimserver, erreichbar nur im Heimnetz und über mein VPN. Es ist die private Schwester des <a href="bauprotokoll-garmin-sync.html">Garmin-Syncs</a>: gleiche Quelle, aber eigener Abruf und eigene Rechnung. Ein Skript holt fünfmal am Tag neue Fahrten samt Originaldatei ins Archiv. Ein zweites liest die Dateien und rechnet. Die Seite selbst zeichnet nur noch.</p>
+    <figure class="skizze">
+      <svg viewBox="0 0 740 190" role="img" aria-labelledby="ck-t"><title id="ck-t">Datenfluss: Radcomputer, Garmin Connect, Archiv, Auswertung, Cockpit. Claude liefert die Einordnung, Kopien liegen auf dem Netzwerkspeicher</title><defs><marker id="pf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a8984"/></marker></defs>
+        <rect x="278" y="6" width="456" height="178" fill="none" stroke="#1e1e1e"/><text x="722" y="174" fill="#8a8984" font-size="11" text-anchor="end" font-family="IBM Plex Mono, monospace">zu Hause</text>
+        <rect x="6" y="24" width="100" height="48" fill="#131313" stroke="#2a2a2a"/><text x="18" y="45" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Edge</text><text x="18" y="62" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">zeichnet auf</text><rect x="138" y="24" width="112" height="48" fill="#131313" stroke="#2a2a2a"/><text x="150" y="45" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Garmin</text><text x="150" y="62" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Personal API</text><rect x="292" y="24" width="120" height="48" fill="#131313" stroke="#2a2a2a"/><text x="304" y="45" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Archiv</text><text x="304" y="62" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">Originale</text><rect x="444" y="24" width="132" height="48" fill="#131313" stroke="#2a2a2a"/><line x1="444" y1="24" x2="444" y2="72" style="stroke:var(--marker,#f2c230)" stroke-width="2"/><text x="456" y="45" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Auswertung</text><text x="456" y="62" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">rechnet</text><rect x="608" y="24" width="112" height="48" fill="#131313" stroke="#2a2a2a"/><text x="620" y="45" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Cockpit</text><text x="620" y="62" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">zeigt an</text><rect x="292" y="118" width="120" height="48" fill="#131313" stroke="#2a2a2a"/><text x="304" y="139" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Kopie</text><text x="304" y="156" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">zweites Gerät</text><rect x="444" y="118" width="132" height="48" fill="none" stroke="#2a2a2a" stroke-dasharray="4 3"/><text x="456" y="139" fill="#ecebe6" font-size="14" font-family="IBM Plex Mono, monospace">Claude</text><text x="456" y="156" fill="#8a8984" font-size="11" font-family="IBM Plex Mono, monospace">ordnet ein, extern</text>
+        <path d="M106 48H136" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M250 48H290" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M412 48H442" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M576 48H606" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M352 72V116" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M510 72V116" fill="none" stroke="#8a8984" marker-end="url(#pf)"/><path d="M576 142H664V74" fill="none" stroke="#8a8984" marker-end="url(#pf)"/>
+      </svg>
+      <figcaption>Skizze, vereinfacht. Gerechnet und angezeigt wird zu Hause. Nur die Einordnung der einzelnen Fahrt kommt von außen.</figcaption>
+    </figure>
+
+    <h3>Eine Frage je Bereich</h3>
+    <p>Jeder Bereich soll eine Frage beantworten. Und jeder sagt dazu, was er nicht weiß, denn eine saubere Kurve sieht schnell nach mehr Wahrheit aus, als in ihr steckt.</p>
+    <div class="tabelle fragen">
+      <table>
+        <thead><tr><th>Frage</th><th>Was das Cockpit zeigt</th><th>Was es nicht weiß</th></tr></thead>
+        <tbody>
+          <tr><td>Was hat die Fahrt gebracht?</td><td data-l="Zeigt">Letzte Fahrt mit Kennzahlen, Segmenten und Einordnung</td><td data-l="Weiß nicht">Wind, Verkehr, Gruppe</td></tr>
+          <tr><td>Wie stark bin ich gerade?</td><td data-l="Zeigt">Beste Leistung von 15 Sekunden bis 2 Stunden</td><td data-l="Weiß nicht">Ob ich über diese Dauer überhaupt alles gegeben habe</td></tr>
+          <tr><td>Wie schnell war ich?</td><td data-l="Zeigt">Höchstes Durchschnittstempo je Dauer, auf Wunsch ohne Gefälle</td><td data-l="Weiß nicht">Rückenwind und Windschatten</td></tr>
+          <tr><td>Wie trete ich von selbst?</td><td data-l="Zeigt">Wohlfühl-Trittfrequenz je Rad</td><td data-l="Weiß nicht">Welche Trittfrequenz die sparsamste wäre</td></tr>
+          <tr><td>Wie viel fahre ich?</td><td data-l="Zeigt">Kilometer, Zeit und Höhenmeter je Woche</td><td data-l="Weiß nicht">Wie hart die Woche war</td></tr>
+          <tr><td>Wie viel davon ist Berg?</td><td data-l="Zeigt">Höhenmeter je Jahr, draußen gegen Rolle</td><td data-l="Weiß nicht">Wie genau der Höhenmesser war</td></tr>
+          <tr><td>Was kostet der Berg?</td><td data-l="Zeigt">Anteil an Weg, Zeit und Tretarbeit</td><td data-l="Weiß nicht">Die Tretarbeit auf Rädern ohne Leistungsmesser</td></tr>
+          <tr><td>Werde ich auf meiner Strecke schneller?</td><td data-l="Zeigt">Jede Durchfahrt auf wiederkehrenden Abschnitten</td><td data-l="Weiß nicht">Ob es an der Form, am Rad oder am Wind lag</td></tr>
+          <tr><td>Stimmen die Daten?</td><td data-l="Zeigt">Auffällige Stellen: Autofahrt, GPS-Sprung, Höhensprung, Stoppen vergessen</td><td data-l="Weiß nicht">Was wirklich passiert ist, das entscheide ich</td></tr>
+          <tr><td>Bin ich erholt?</td><td data-l="Zeigt">Platz für Schlaf, Ruhepuls und Herzfrequenzvariabilität</td><td data-l="Weiß nicht">Noch alles, dafür fehlt ein Gerät, das nachts misst</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Nach der Fahrt: ein Urteil statt nur Werte</h3>
+    <p>Ganz oben steht die letzte Fahrt. Neben den üblichen Kennzahlen gibt es eine kurze Einordnung in drei Stufen: bringt dich voran, passt zur Phase, bringt wenig fürs Ziel. Das Ziel heißt Mailand-Sanremo im Juni, rund 296 Kilometer. Gemessen wird aber nicht am Renntag, sondern an der aktuellen Trainingsphase. Sonst käme im Winter jedes Mal heraus: zu kurz.</p>
+    <figure class="ansicht">
+      <picture><source media="(max-width: 600px)" srcset="images/cockpit-fahrt-handy.webp" width="716" height="2774"><img src="images/cockpit-fahrt.webp" width="1600" height="1674" alt="Cockpit, Bereich Letzte Fahrt: Strecke, Einordnung „Passt zur Phase“, zwölf Kennzahlen und drei Segmente, erfundene Werte" loading="lazy"></picture>
+      <figcaption>Die echte Oberfläche, gefüllt mit erfundenen Werten. Auch die Einordnung ist ein Beispieltext.</figcaption>
+    </figure>
+    <p>Die Einordnung schreibt Claude, ein KI-Modell. Die Vergleichswerte rechnet vorher das Skript, Claude darf keine eigenen dazuerfinden. Trainingszonen sind verboten, weil mein Maximalpuls nicht bekannt ist. Jede Fahrt wird einmal beurteilt und der Text gespeichert. Fällt Claude aus, stehen die Kennzahlen trotzdem da.</p>
+
+    <h3>Form: nur so ehrlich wie die letzte harte Fahrt</h3>
+    <p>Die Leistungskurve zeigt je Dauer den besten Durchschnitt. Daneben steht dasselbe als Netz: Der Rand ist meine Bestleistung aller Zeiten, die Fläche sind die letzten drei Monate. Eine Delle heißt nicht automatisch, dass ich schwächer geworden bin. Vielleicht bin ich diese Dauer zuletzt nur nicht voll gefahren.</p>
+    <figure class="ansicht">
+      <picture><source media="(max-width: 600px)" srcset="images/cockpit-kurve-handy.webp" width="716" height="2272"><img src="images/cockpit-kurve.webp" width="1600" height="1334" alt="Cockpit, Bereich Leistungskurve: links Watt je Dauer als Kurve, rechts dieselben Werte als Netz im Verhältnis zur Bestleistung, erfundene Werte" loading="lazy"></picture>
+      <figcaption>Erfundene Werte. Rot steht für Sprint, Gelb für mehrere Minuten, Rosa für Schwelle und Ausdauer.</figcaption>
+    </figure>
+
+    <h3>Gleiche Strecke, und trotzdem kein Formtest</h3>
+    <p>Das Skript findet selbst, welche Abschnitte ich immer wieder fahre, und misst jede Durchfahrt. Beim ersten Lauf waren es 91 Abschnitte und 12 Anstiege. Den häufigsten, 7,5 Kilometer lang, bin ich bis Ende Dezember 39-mal gefahren.</p>
+    <p>Ob ich dort schneller werde, lässt sich trotzdem nicht einfach ablesen. Auf diesem Abschnitt erklärt beim Aeroscoop allein die Leistung rund drei Viertel der Tempounterschiede. Im Rest stecken vermutlich Wind, Verkehr und Gruppe. Tempo bei gleicher Leistung sagt also etwas über Rad und Bedingungen, aber nichts über die Form. Dafür brauche ich Leistung und Puls in derselben Fahrt, und davon gibt es noch zu wenige.</p>
+    <figure class="ansicht">
+      <picture><source media="(max-width: 600px)" srcset="images/cockpit-segmente-handy.webp" width="716" height="1992"><img src="images/cockpit-segmente.webp" width="1600" height="1015" alt="Cockpit, Bereich Segmente: links Tempo je Durchfahrt über ein Jahr, rechts Tempo nach Leistung, vier Räder an der Form unterscheidbar, erfundene Werte" loading="lazy"></picture>
+      <figcaption>Erfundene Werte und Namen. Links sieht es nach Auf und Ab aus. Rechts ordnet es sich, sobald die Watt dazukommen.</figcaption>
+    </figure>
+
+    <h3><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg> Was wo bleibt</h3>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th>Daten</th><th>Wo sie liegen</th></tr></thead>
+        <tbody>
+          <tr><td>Koordinaten und Originaldateien</td><td>nur auf Heimserver und Netzwerkspeicher, nicht einmal in der Cockpit-Seite</td></tr>
+          <tr><td>Orte und Fahrtnamen</td><td>erscheinen auch im Cockpit nicht</td></tr>
+          <tr><td>Leistung, Puls und Umfang einer Fahrt</td><td>im Cockpit, und für die Einordnung einmal an Claude, ohne Orte, Koordinaten und Fahrtnamen</td></tr>
+          <tr><td>Schlaf, Ruhepuls, Herzfrequenzvariabilität</td><td>nur zu Hause, gehen auch nicht an Claude</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Was nicht auf Anhieb stimmte</h2>
+    <ul>
+      <li><strong>Eine Fahrt zählte doppelt.</strong> Sie lag aus zwei Quellen im Archiv. Jetzt zählt nur noch eine, wenn Start und Länge fast gleich sind.</li>
+      <li><strong>Die Prüfung sah Autos, wo keine waren.</strong> Im Test hielt die erste Regel das Ausrollen nach einer Abfahrt für eine Autofahrt. Ein festes Tempolimit reicht nicht. Jetzt rechnet das Skript, ob Gefälle, Schwung und Beine das Tempo erklären können.</li>
+      <li><strong>Alte Rollenfahrten galten als „Stoppen vergessen“.</strong> Das GPS stand, der Kilometerzähler lief weiter. Seitdem müssen beide stehen.</li>
+    </ul>
+    <p>Die Lehre daraus: Das Skript meldet nur. Löschen oder ausschließen darf es nichts, das bestätige ich von Hand.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 3h4"/></svg> Aufwand</h2>
+    <p>Archiv am 25. Dezember, erste Seite am 26. Dezember, letzte Fahrt mit Einordnung am 30. Dezember, Leistungsnetz und Tempo am 1. Januar. Gebaut habe ich es mit viel KI-Unterstützung.</p>
+    <p>Zusätzliche laufende Kosten: keine eigenen Gebühren für Schnittstelle oder Software. Die Einordnung läuft über mein vorhandenes Claude-Abo, ohne das Abo entfällt sie.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg> Voraussetzungen und Infrastruktur</h2>
+    <div class="tabelle fragen">
+      <table>
+        <thead><tr><th>Baustein</th><th>Wofür</th><th>Bedingungen</th></tr></thead>
+        <tbody>
+          <tr><td>Garmin-Radcomputer</td><td data-l="Wofür">Zeichnet die Fahrten auf</td><td data-l="Bedingungen">vorhanden</td></tr>
+          <tr><td>Garmin Connect Personal API</td><td data-l="Wofür">Liefert Aktivitäten und Originaldateien</td><td data-l="Bedingungen">kostenlos, nur privat und nicht-kommerziell</td></tr>
+          <tr><td>Rechner, der durchläuft</td><td data-l="Wofür">Archiv, Auswertung, Webseite</td><td data-l="Bedingungen">bei mir ein älteres Notebook mit Debian</td></tr>
+          <tr><td>Python 3 und ein Webserver</td><td data-l="Wofür">Skripte nur mit Standardbibliothek, Ausgabe als statische Seite</td><td data-l="Bedingungen">Open Source</td></tr>
+          <tr><td>Leistungsmesser</td><td data-l="Wofür">Leistungskurve, Tretarbeit, Tempo nach Watt</td><td data-l="Bedingungen">ohne ihn bleiben Umfang, Tempo, Höhenmeter und Segmente</td></tr>
+          <tr><td>Claude</td><td data-l="Wofür">Einordnung der letzten Fahrt</td><td data-l="Bedingungen">optional, kostenpflichtig</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="post-meta">Stand 01.01.2027. Bedingungen können sich ändern, vor dem Nachbau bei den Anbietern nachlesen.</p>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg> Fahrplan zum Nachbauen</h2>
+    <p>Der Code liegt in einem privaten Repo, weil dort auch der Rest meines Heimservers steckt. Der Weg lässt sich trotzdem nachgehen:</p>
+    <ol class="fahrplan">
+      <li><strong>Erst archivieren.</strong> Alle Aktivitäten und Originaldateien einmal komplett holen und unverändert ablegen. Den Schlüssel dafür beschreibt das <a href="bauprotokoll-garmin-sync.html">Bauprotokoll zum Garmin-Sync</a>.</li>
+      <li><strong>Auswertung trennen.</strong> Eine zweite Datenbank nur für Ergebnisse. Das Archiv wird gelesen, nie geändert. So lässt sich alles löschen und neu rechnen.</li>
+      <li><strong>Jeder Formel eine Version geben.</strong> Ändert sich die Formel, rechnet der nächste Lauf alle Fahrten neu, ohne neuen Abruf bei Garmin.</li>
+      <li><strong>Mit einer Frage anfangen.</strong> Nicht mit zehn Diagrammen. Bei mir waren es die Leistungskurve und die wiederkehrenden Abschnitte.</li>
+      <li><strong>Daten prüfen, bevor man ihnen glaubt.</strong> Doppelte Fahrten, Sprünge und vergessenes Stoppen verfälschen Bestwerte und Summen.</li>
+      <li><strong>Herleitung danebenstellen.</strong> Zu jeder Zahl ein Absatz: woher sie kommt und was sie nicht sagt.</li>
+      <li><strong>Privat halten.</strong> Die Seite nur im Heimnetz oder über ein VPN öffnen, keine Freigabe ins Internet.</li>
+    </ol>
+
+    <h2><svg class="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg> Ergebnis</h2>
+    <p>Das Cockpit läuft seit dem 26. Dezember und ist seitdem fast täglich gewachsen. Eine Stichprobe stimmt: Die besten 20 Minuten sind auf das Watt genau dieselben wie in Garmin Connect.</p>
+    <p>Eine Frage bleibt vorerst offen: Wird meine Grundlage besser? Dafür muss man sehen, wie der Puls bei gleicher Leistung im Lauf einer langen Fahrt steigt. Das Cockpit zählt schon mit, wie viele Fahrten mit Leistung und Puls da sind. Ab 20 lohnt sich die Auswertung, vorher wäre es Kaffeesatz.</p>
+
+    <h3>Was als Nächstes kommt</h3>
+    <ul>
+      <li><strong>Neue Straßen:</strong> Wie viel Prozent meiner Kilometer waren wirklich neu?</li>
+      <li><strong>Wind:</strong> Windrichtung und Stärke zu jeder Fahrt, damit Rückenwind nicht mehr als Form durchgeht.</li>
+      <li><strong>Sanremo:</strong> Eine Zeitprognose, die vor dem Rennen feststeht und danach überprüft wird.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="fuss">
+  <div class="frame">
+    <p class="name" aria-hidden="true">wattbuero</p>
+    <div class="zeile">
+      <span>Rennrad-Logbuch · Watt für Watt</span>
+      <nav aria-label="Rechtliches"><a href="../ueber.html">Über &amp; Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></nav>
+      <nav aria-label="Social Media"><a class="social" href="https://www.instagram.com/watt.buero/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a> · <a class="social" href="https://www.facebook.com/profile.php?id=61597654602453" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a></nav>
+      <span>&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
